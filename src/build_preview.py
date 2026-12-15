@@ -3,6 +3,12 @@
 用法：python src/build_preview.py --scene examples/scene.json --out examples/preview.html
 """
 import argparse, json, pathlib
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 def main(argv=None):
     ap = argparse.ArgumentParser(description="建立 2D 預覽/編輯器頁")

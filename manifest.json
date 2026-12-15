@@ -1,7 +1,7 @@
 {
  "name": "openroad-taiwan",
  "version": "0.1.0-alpha",
- "status": "v0.1.0-alpha release candidate, not yet published to GitHub",
+ "status": "v0.1.0-alpha published at https://github.com/guantingliu/openroad-taiwan",
  "license": "Apache-2.0",
  "copyright": "Copyright 2026 guantingliu",
  "demo": "fully synthetic fictional roads",
@@ -28,8 +28,8 @@
   },
   {
    "path": "KNOWN_ISSUES.md",
-   "bytes": 1825,
-   "sha256": "a883265eec455f84b64728a2f672495b006e5414b9278a572b632842a8ce5d2d"
+   "bytes": 1824,
+   "sha256": "8e6e61e57ac6320a7a70063e3ab79e044a597da4ea50cc4f97e515634a43537e"
   },
   {
    "path": "LICENSE",
@@ -38,13 +38,13 @@
   },
   {
    "path": "README.en.md",
-   "bytes": 2075,
-   "sha256": "fbb1dbee778be2ce051f5b1671910f042e40d7066b94d1be3d6f4bfd5c506476"
+   "bytes": 3995,
+   "sha256": "ed77e12fc4ed88ed63a33b49aca99f4ca8219c490d8ba60316c5086caeff8862"
   },
   {
    "path": "README.md",
-   "bytes": 4047,
-   "sha256": "a69ab33c04dddf357d4928aa3a7b69b07b5b2b5d872e8b9fe1a395ef490e6bf1"
+   "bytes": 5539,
+   "sha256": "14fd8f509c427ff88f8c715c3d541adbf7d84c5d45e869615effda513f7412da"
   },
   {
    "path": "THIRD_PARTY.md",
@@ -63,8 +63,8 @@
   },
   {
    "path": "docs/ARCHITECTURE-ROADMAP.md",
-   "bytes": 809,
-   "sha256": "53aa02720c4c8d715595f7248671d9df55d83777c07451af121834e6b28922a3"
+   "bytes": 937,
+   "sha256": "c5bfe4baeedc841fa5519687ea28fa66cb73bfc545d08396887068ae34393e5f"
   },
   {
    "path": "docs/DEV-RECORD.md",
@@ -105,6 +105,11 @@
    "path": "docs/TEST-REPORT.md",
    "bytes": 2986,
    "sha256": "0d85e3ed42293350c443786e1fb8c0eec747af3052e794d8d747d6280da6e610"
+  },
+  {
+   "path": "docs/demo-junction.svg",
+   "bytes": 5389,
+   "sha256": "a3bb619138b3928fd6771110038b89d96d214facf3c5cd950bbb4fc4c0c9e20f"
   },
   {
    "path": "examples/components/boundary_nodes.json",
@@ -228,38 +233,38 @@
   },
   {
    "path": "scripts/package.py",
-   "bytes": 3088,
-   "sha256": "5c061859b50206535cce834c11228f5dde49d58529b73c3a2ca2c29bab54e72e"
+   "bytes": 3127,
+   "sha256": "78809d0b5f35c5a63e275cc8a3c19eaa29c8e166c3ca103fd291a10ad73ee413"
   },
   {
    "path": "src/build_components.py",
-   "bytes": 11048,
-   "sha256": "c2ddd25326c73f9d08f4c2b472afd3e89adaf86af372f9ba565a6935cdd0089d"
+   "bytes": 11297,
+   "sha256": "8fdd20364695cc181c2c237bad7444d51ad2e443b8c0a9479b7a83cabad92d44"
   },
   {
    "path": "src/build_preview.py",
-   "bytes": 1782,
-   "sha256": "df82dc5c7ce09ca6ecede3083101a65022e52628fe519181cbd5cdac743b5e68"
+   "bytes": 2013,
+   "sha256": "c21029c2630c7b27dcb87425d31c9222cb1dd9eb636f80820f2f3a6145452822"
   },
   {
    "path": "src/demo_pipeline.py",
-   "bytes": 3305,
-   "sha256": "1ea029b8c85e128177d03c56054e35dac76c335513ee90f1d9170c85d6ea15ee"
+   "bytes": 3536,
+   "sha256": "1051e54298a1a30e20ca91c826da1fcec75be1a6f9f0e168477855e8f01e0d2f"
   },
   {
    "path": "src/export_components_r4.py",
-   "bytes": 24947,
-   "sha256": "4edfd856fd9cf2a8f27ea6f1476f7c1bd5e752341bee0e4de0856920f3e6f4b5"
+   "bytes": 25322,
+   "sha256": "c8d24bd75ed37cfc87ef082bbd1c619a8041e52d344a98efce09d50c34dc71dd"
   },
   {
    "path": "src/junction.py",
-   "bytes": 6906,
-   "sha256": "644769cc09d04e699f1ad61b74ecc4536bf3be66c2d140c07306b1e2114a796b"
+   "bytes": 7137,
+   "sha256": "36808ddda86fcdd08773b67d5957a79561bf4126fbc1734bae64973b278e4e0d"
   },
   {
    "path": "src/pedestrian_safety.py",
-   "bytes": 27058,
-   "sha256": "060a9454283af18177957e53a79739dc1b5cd0dbcc021c62ba4e6f0796fca154"
+   "bytes": 27325,
+   "sha256": "753ce9ec215d905549dd91019eda0249654cb5612f8cc6c10b55443297c866cb"
   },
   {
    "path": "src/preview_headless_test.js",
@@ -268,34 +273,34 @@
   },
   {
    "path": "src/regulation_db.py",
-   "bytes": 28527,
-   "sha256": "3e0896054e27e9579d04570c9440f5dd67e3627e7763448fdcd11ffe74ee8704"
+   "bytes": 28794,
+   "sha256": "dcdb4b46481dc770089c2cdd83844fa845d28b46be31f457f407b3351119570d"
   },
   {
    "path": "src/road_engine.py",
-   "bytes": 43747,
-   "sha256": "ba08e3f21b47e1a588c489f41d2c585c5ee948dabc4a845ab8219f27bafb6ff8"
+   "bytes": 44052,
+   "sha256": "880a26bb63a915b027bfa301fad9ed598d390c8054ed0128f6becf0b3d9c5816"
   },
   {
    "path": "src/road_markings.py",
-   "bytes": 18613,
-   "sha256": "827c96d4ce603bcad59243a0d637f7c545b941a94dac1393600091ef1cbb5705"
+   "bytes": 18898,
+   "sha256": "eff2ff0022b81fc732c79c42e39582f8a69ea913ea261905f20c4d0eb876baea"
   },
   {
    "path": "src/verify_glb_r4.py",
-   "bytes": 4688,
-   "sha256": "878d1b432f0d8cec5b012f99f654d2b0c51e1a4976040e01e06a16b5ab665a78"
+   "bytes": 4937,
+   "sha256": "79e88f1a79fcdb2ae7a460f9a4e119420ce43da8001ee9240227a10ab8b3620c"
   },
   {
    "path": "tests/test_demo.py",
-   "bytes": 1222,
-   "sha256": "84287b219dd5feae3f8943e36010ce0ee84af949d6f344c2d468eec6c4145fed"
+   "bytes": 1256,
+   "sha256": "42ed4559644e11e0753e55deaab0fb6f6cbed0ce88106a1ec50349f4b2615545"
   },
   {
    "path": "tests/test_regression.py",
-   "bytes": 7713,
-   "sha256": "a4f93c130ab1f4b947f2643c68534c3f25b67aaecc441c8470c26ce5ca584d8b"
+   "bytes": 7917,
+   "sha256": "5c71d6f10a8a5dbd66fa70d8faf805cdb5ce08641f87aba008a28489b0c4c6a0"
   }
  ],
- "file_count_excluding_manifest_and_sums": 58
+ "file_count_excluding_manifest_and_sums": 59
 }

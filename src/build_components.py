@@ -3,12 +3,18 @@
 程式繪製 2D 圖例（非官方圖檔）、參數可調即時重繪、法規條文與實作狀態。
 用法：python src/build_components.py --db data/regulation_db.json --out examples/components.html"""
 import argparse, json, pathlib
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 _ap = argparse.ArgumentParser(description="建立組件總覽頁")
 _ap.add_argument("--db", default=str(ROOT / "data/regulation_db.json"))
 _ap.add_argument("--out", default=str(ROOT / "examples/components.html"))
 _args = _ap.parse_args()
-db = json.load(open(_args.db))
+db = json.load(open(_args.db, encoding='utf-8'))
 html = r"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>OpenRoad Taiwan 交通設施組件總覽</title>
 <style>body{margin:0;font-family:sans-serif;background:#f4f1ea}

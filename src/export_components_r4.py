@@ -8,6 +8,12 @@
   --facilities examples/traffic_facilities.json --out-dir examples/components
 """
 import argparse, json, math, os, pathlib, struct, collections
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 import numpy as np
 from shapely.geometry import Polygon, MultiPolygon, Point, LineString, box, mapping
@@ -172,7 +178,7 @@ def collect(scene=None, markings=None, facilities=None, out_dir=None, radius=Non
                     "estimated": True, "kind": "推算停車位置（非真實停車格）",
                     "range": f"capture_only_outside_{radius:g}m", "road_osm_id": pk['road_osm_id']}
                    for i, pk in outside],
-                  open(pathlib.Path(out_dir) / 'parking_capture_only.json', 'w'), ensure_ascii=False)
+                  open(pathlib.Path(out_dir) / 'parking_capture_only.json', 'w', encoding='utf-8'), ensure_ascii=False)
     return comp, stats
 
 def boundary_nodes(scene=None, radius=None):
@@ -416,21 +422,21 @@ def main(argv=None):
     ap.add_argument("--radius", type=float, default=300.0, help="施工裁切半徑 m")
     a = ap.parse_args(argv)
     R_BUILD = a.radius
-    S = json.load(open(a.scene)); LAT0, LON0 = S['meta']['center']
-    markings = json.load(open(a.markings)) if pathlib.Path(a.markings).exists() else {"markings": []}
-    facilities = json.load(open(a.facilities)) if pathlib.Path(a.facilities).exists() else {"facilities": []}
+    S = json.load(open(a.scene, encoding='utf-8')); LAT0, LON0 = S['meta']['center']
+    markings = json.load(open(a.markings, encoding='utf-8')) if pathlib.Path(a.markings).exists() else {"markings": []}
+    facilities = json.load(open(a.facilities, encoding='utf-8')) if pathlib.Path(a.facilities).exists() else {"facilities": []}
     out = pathlib.Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     comp, stats = collect(S, markings, facilities, out_dir=out, radius=a.radius)
     summary = {}
     for name, items in comp.items():
         json.dump({"type": "FeatureCollection",
                    "features": [feat(p, pr) for p, b, t, pr in items]},
-                  open(out / f'{name}.geojson', 'w'), ensure_ascii=False)
+                  open(out / f'{name}.geojson', 'w', encoding='utf-8'), ensure_ascii=False)
         json.dump([local(p, pr) for p, b, t, pr in items],
-                  open(out / f'{name}.json', 'w'), ensure_ascii=False)
+                  open(out / f'{name}.json', 'w', encoding='utf-8'), ensure_ascii=False)
         summary[name] = len(items)
     bn = boundary_nodes(S, a.radius)
-    json.dump(bn, open(out / 'boundary_nodes.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(bn, open(out / 'boundary_nodes.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     glb_path = out / 'scene_components.glb'
     nodes, verify = build_glb(comp, str(glb_path))
     data = open(glb_path, 'rb').read()
@@ -444,7 +450,7 @@ def main(argv=None):
                 "boundary_dist_error_max_m": round(max([abs(math.hypot(*n['pos_m'])-a.radius) for n in bn], default=0.0), 6),
                 "boundary_error_note": "pos_m 四捨五入至 mm 後距原點與施工半徑之實際最大誤差",
                 "stats": stats, "glb_verify": verify}
-    json.dump(manifest, open(out / 'manifest.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(manifest, open(out / 'manifest.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps(manifest, ensure_ascii=False, indent=1))
     return manifest
 

@@ -21,4 +21,4 @@
 - 公開展示範例為虛構合成道路；真實 OSM 資料使用須遵守 ODbL 標示。
 
 ## 發布狀態
-- v0.1.0-alpha 發布候選版，尚未發布 GitHub；開源授權已由專案擁有者核准為 Apache License 2.0（Copyright 2026 guantingliu，見 LICENSE）。
+- v0.1.0-alpha 已公開發布於 https://github.com/guantingliu/openroad-taiwan ；開源授權 Apache License 2.0（Copyright 2026 guantingliu，見 LICENSE）。

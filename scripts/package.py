@@ -24,16 +24,16 @@ def main(argv=None):
     files = collect()
     hits = []
     for p in files:
-        if p.suffix in {".py", ".md", ".html", ".js", ".json", ".txt", ".yml"} \
+        if p.suffix in {".py", ".md", ".html", ".js", ".json", ".txt", ".yml", ".svg"} \
                 and p.name not in ("test_demo.py", "package.py"):
-            t = p.read_text(errors="ignore")
+            t = p.read_text(encoding="utf-8", errors="ignore")
             for name, pat in PATTERNS.items():
                 if pat.search(t):
                     hits.append((str(p.relative_to(ROOT)), name))
     if hits:
         print("SCAN FAIL", hits); return 1
     manifest = {"name": "openroad-taiwan", "version": "0.1.0-alpha",
-                "status": "v0.1.0-alpha release candidate, not yet published to GitHub",
+                "status": "v0.1.0-alpha published at https://github.com/guantingliu/openroad-taiwan",
                 "license": "Apache-2.0", "copyright": "Copyright 2026 guantingliu",
                 "demo": "fully synthetic fictional roads", "files": []}
     for p in files:

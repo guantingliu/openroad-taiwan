@@ -1,4 +1,4 @@
-# OpenRoad Taiwan v0.1.0-alpha (pre-release)
+# OpenRoad Taiwan v0.1.0-alpha
 
 > **⚠️ Research prototype: this project is a research prototype and is NOT
 > a formal road-construction engineering tool.** Generated geometry, road
@@ -8,10 +8,44 @@
 > compliance.** For real projects, engage qualified professionals and follow
 > officially approved drawings.
 
-Research prototype for 2D road geometry generation, plan-view editing, Taiwan
-traffic-facility components, and 3D construction-geometry (GLB) export.
-Licensed under the Apache License 2.0 (see LICENSE); planned GitHub:
-guantingliu/openroad-taiwan (not yet published).
+**Turn road centerlines into editable 2D plan geometry and 3D models.**
+A research prototype for 2D road geometry generation, plan-view editing,
+parameterized Taiwan traffic markings and pedestrian-safety facilities, and
+3D construction-geometry (GLB) export. Kaohsiung is the first research
+validation city. The goal: real-scale, reproducibly generated road networks
+for city digital twins, traffic simulation, and game worlds — not one-off
+hand-drawn models. Licensed under the Apache License 2.0 (see LICENSE);
+GitHub: https://github.com/guantingliu/openroad-taiwan
+
+![Synthetic demo junction](docs/demo-junction.svg)
+
+The fictional junction above (no real map data) is generated from
+parameters: two-way roads, median, crosswalks, stop lines, refuge island,
+bollards, and sidewalks. Open `examples/preview.html` for the interactive
+2D editor and `examples/components.html` for the component catalog.
+
+## Capabilities
+- **2D generation**: centerlines to fused pavement, junction fillets, median
+  openings at crossings, true geometric clipping to the construction area,
+  true boundary intersection points
+- **Taiwan markings/facilities, parameterized**: component library inventoried
+  from Taiwan's traffic sign/marking/signal regulations — channelization,
+  red/yellow curb lines, parking bays, coordinated crosswalks/stop
+  lines/waiting zones; bollards, refuge islands, curb extensions, and ramps
+  with independent IDs
+- **3D export**: per-component GLB (holes preserved, correct normals/winding,
+  closed meshes, markings/parking/facilities following surface elevation)
+  plus GeoJSON/JSON, with an independent verifier
+- **Confidence labeling**: width/elevation sources graded, estimates flagged
+  `estimated`, existing conditions kept separate from improvement proposals,
+  manual overrides locked against regeneration
+
+## Architecture and roadmap
+See docs/ARCHITECTURE-ROADMAP.md (pipeline architecture, editor sync,
+arterial batch expansion, light-rail layer interface, government transport
+data integration after license confirmation, 3D render verification).
+Development went through four independent review rounds (R1-R4;
+docs/TEST-REPORT*.md). Contributions: see CONTRIBUTING.md.
 
 ## Install (Python 3.11+)
 ```bash

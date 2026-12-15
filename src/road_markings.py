@@ -11,6 +11,12 @@
         --junction-config examples/junction.json --out-dir examples
 """
 import argparse, json, math, hashlib, pathlib, sys
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from junction import add_junction_args, junction_from_args, ROOT
 from shapely.geometry import Polygon, LineString, box
@@ -22,7 +28,7 @@ ARGS = _ap.parse_args()
 SCENE, J = junction_from_args(ARGS)
 OUT_DIR = pathlib.Path(ARGS.out_dir); OUT_DIR.mkdir(parents=True, exist_ok=True)
 LAT0, LON0 = SCENE['meta']['center']
-LIB = {m['component_id']: m for m in json.load(open(ARGS.marking_library))['markings']}
+LIB = {m['component_id']: m for m in json.load(open(ARGS.marking_library, encoding='utf-8'))['markings']}
 MAIN_NAME, CROSS_NAME = J['main_name'], J['cross_name']
 
 def to_wgs84(p):
@@ -297,7 +303,7 @@ out = {"meta": {"title": "道路標線（改善方案示範）",
                 "summary": {"total": len(marks),
                             "by_component": dict(Counter(m['component_id'] for m in marks))}},
        "markings": marks, "validation": checks}
-json.dump(out, open(OUT_DIR / 'road_markings.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(out, open(OUT_DIR / 'road_markings.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 fc = {"type": "FeatureCollection", "features": [
     {"type": "Feature",
      "geometry": {"type": "Polygon" if m['geometry']['kind'] == 'polygon' else "LineString",
@@ -306,6 +312,6 @@ fc = {"type": "FeatureCollection", "features": [
      "properties": {k: m[k] for k in ('id', 'component_id', 'type', 'scenario', 'color',
                                       'width_m', 'dash_m', 'angle_deg', 'label', 'npc_rule')}}
     for m in marks]}
-json.dump(fc, open(OUT_DIR / 'road_markings.geojson', 'w'), ensure_ascii=False)
+json.dump(fc, open(OUT_DIR / 'road_markings.geojson', 'w', encoding='utf-8'), ensure_ascii=False)
 print('markings', len(marks), out['meta']['summary']['by_component'])
 for c in checks: print(c.get('status','PASS' if c['pass'] else 'FAIL'), c['check'], '-', c['detail'])

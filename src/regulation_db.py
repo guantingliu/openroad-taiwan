@@ -11,6 +11,12 @@
 統一 schema 與 traffic_facilities.json 共用組件欄位。
 """
 import argparse, json, pathlib
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 _ap = argparse.ArgumentParser(description='法規/標線資料庫生成')
 _ap.add_argument('--out-dir', default=str(ROOT / 'data'))
@@ -255,13 +261,13 @@ db = {
  },
  "items": items,
 }
-json.dump(db, open(OUT_DIR / 'regulation_db.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(db, open(OUT_DIR / 'regulation_db.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # 標線組件庫 = 標線子集 + 生成參數
 lib = {"meta": {"title": "參數化標線組件庫", "date": "2026-12-15",
                 "regulation_version": VER, "source": SRC,
                 "note": "與 regulation_db.json 共用 schema；生成方式見 road_markings.py"},
        "markings": [i for i in items if i['category'] == 'marking']}
-json.dump(lib, open(OUT_DIR / 'marking_library.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(lib, open(OUT_DIR / 'marking_library.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('regulation_db items', len(items), db['meta']['summary'])
 print('marking_library', len(lib['markings']))

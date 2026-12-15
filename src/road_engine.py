@@ -8,6 +8,12 @@
   1 政府實測 / 2 OSM 明確標記 / 3 車道數推算 / 4 道路分類預設 / 5 人工確認修正(overrides 鎖定)
 """
 import argparse, json, math, collections, os
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 
 CONF = {1:"政府實測",2:"OSM明確標記",3:"車道數推算",4:"道路分類預設",5:"人工確認修正"}
 # 分類預設總寬(m)與預設車道數: (總寬, 車道, 人行道單側, 分隔島)
@@ -136,12 +142,12 @@ def main():
     ap.add_argument("--license-label",default="依輸入資料授權；OSM 資料為 ODbL © OpenStreetMap contributors")
     a=ap.parse_args()
     lat0,lon0=[float(v) for v in a.center.split(",")]
-    d=json.load(open(a.input))
+    d=json.load(open(a.input, encoding='utf-8'))
     nodes={e["id"]:(e["lat"],e["lon"]) for e in d["elements"] if e["type"]=="node"}
     ways=[e for e in d["elements"] if e["type"]=="way"]
     ov={}; band_ov=[]
     if os.path.exists(a.overrides):
-        for o in json.load(open(a.overrides)).get("overrides",[]):
+        for o in json.load(open(a.overrides, encoding='utf-8')).get("overrides",[]):
             if not o.get("locked"): continue
             if o["target"].get("type")=="median_band": band_ov.append(o)
             elif "osm_id" in o["target"]: ov[o["target"]["osm_id"]]=o
@@ -766,9 +772,9 @@ def main():
            "demo_paths":demo_paths,"junction_report":junction_report,
            "connectivity_by_layer":conn,"conflicts":conflicts,"boundary_nodes":boundary_nodes}
     os.makedirs(os.path.dirname(os.path.abspath(a.out)),exist_ok=True)
-    json.dump(scene,open(a.out,"w"),ensure_ascii=False)
+    json.dump(scene,open(a.out, "w", encoding='utf-8'),ensure_ascii=False)
     _conf=a.conflicts_out or os.path.join(os.path.dirname(os.path.abspath(a.out)),"conflicts.json")
-    json.dump(conflicts,open(_conf,"w"),ensure_ascii=False,indent=1)
+    json.dump(conflicts,open(_conf, "w", encoding='utf-8'),ensure_ascii=False,indent=1)
     print(f"roads={len(roads)} buildings={len(buildings)} intersections={len(intersections)} "
           f"grade_separated={sum(1 for i in intersections if i['grade_separated'])} "
           f"conflicts={len(conflicts)} pairs={len(pairs)} median_bands={len(median_bands)} conn={conn}")

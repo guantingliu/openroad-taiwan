@@ -9,6 +9,12 @@
 所有寬度皆為估算/示範參數，不得冒充實測。
 """
 import json, math, pathlib
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 

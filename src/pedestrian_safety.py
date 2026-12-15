@@ -9,6 +9,12 @@ scenario=improvement 示範，不得標為現況。寬度為估算/示範參數�
         --junction-config examples/junction.json --out-dir examples
 """
 import argparse, json, math, pathlib, sys
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from junction import add_junction_args, junction_from_args, ROOT
 from shapely.geometry import Polygon, LineString, Point
@@ -427,7 +433,7 @@ db = {
     "summary": {"total": len(facilities), "by_type": dict(by_type),
                 "real": 0, "improvement": len(facilities)},
 }
-json.dump(db, open(OUT_DIR / 'traffic_facilities.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(db, open(OUT_DIR / 'traffic_facilities.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 pednet = {
     "meta": {"title": "行人通行網", "date": "2026-12-15",
@@ -437,7 +443,7 @@ pednet = {
     "vehicle_conflicts": conflicts,
     "validation": [c for c in checks if '行人通行網' in c['check']],
 }
-json.dump(pednet, open(OUT_DIR / 'pedestrian_network.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(pednet, open(OUT_DIR / 'pedestrian_network.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 print(f"設施 {len(facilities)} 件：{dict(by_type)}")
 for c in checks:

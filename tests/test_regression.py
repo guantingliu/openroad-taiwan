@@ -96,22 +96,22 @@ def demo_out(tmp_path_factory):
     out = tmp_path_factory.mktemp("demo")
     subprocess.run([sys.executable, str(ROOT / "src/demo_pipeline.py"),
                     "--out-dir", str(out)], check=True,
-                   capture_output=True, text=True)
+                   capture_output=True, text=True, encoding='utf-8')
     return out
 
 
 def test_demo_pipeline_end_to_end(demo_out):
-    scene = json.loads((demo_out / "scene.json").read_text())
+    scene = json.loads((demo_out / "scene.json").read_text(encoding='utf-8'))
     assert len(scene["roads"]) == 2 and len(scene["intersections"]) == 1
     assert scene["demo_paths"], "通用通行示範路徑應由路口推導生成"
-    marks = json.loads((demo_out / "road_markings.json").read_text())
-    fac = json.loads((demo_out / "traffic_facilities.json").read_text())
+    marks = json.loads((demo_out / "road_markings.json").read_text(encoding='utf-8'))
+    fac = json.loads((demo_out / "traffic_facilities.json").read_text(encoding='utf-8'))
     assert len(marks["markings"]) > 50
     assert len(fac["facilities"]) > 0
     assert all(f["scenario"] == "improvement" for f in fac["facilities"])
     assert (demo_out / "preview.html").exists()
     assert (demo_out / "components.html").exists()
-    manifest = json.loads((demo_out / "components/manifest.json").read_text())
+    manifest = json.loads((demo_out / "components/manifest.json").read_text(encoding='utf-8'))
     assert manifest["stats"]["facilities_total"] == len(fac["facilities"])
     assert manifest["glb_verify"]["markings"]["nonmanifold_edges"] == 0
     assert manifest["glb_verify"]["facilities"]["independent_nodes"] == len(fac["facilities"])
@@ -119,22 +119,22 @@ def test_demo_pipeline_end_to_end(demo_out):
 
 def test_verify_glb_expected_count_from_input(demo_out):
     glb = demo_out / "components/scene_components.glb"
-    fac = json.loads((demo_out / "traffic_facilities.json").read_text())
+    fac = json.loads((demo_out / "traffic_facilities.json").read_text(encoding='utf-8'))
     n = len(fac["facilities"])
     ok = subprocess.run([sys.executable, str(ROOT / "src/verify_glb_r4.py"),
                          str(glb), "--expected-facilities", str(n)],
-                        capture_output=True, text=True)
+                        capture_output=True, text=True, encoding='utf-8')
     assert ok.returncode == 0 and "VERIFY PASS" in ok.stdout
     # 件數依輸入：給錯件數必須失敗（非固定 39）
     bad = subprocess.run([sys.executable, str(ROOT / "src/verify_glb_r4.py"),
                           str(glb), "--expected-facilities", str(n + 1)],
-                         capture_output=True, text=True)
+                         capture_output=True, text=True, encoding='utf-8')
     assert bad.returncode != 0
     # 以 facilities JSON 指定件數亦可
     ok2 = subprocess.run([sys.executable, str(ROOT / "src/verify_glb_r4.py"),
                           str(glb), "--facilities-json",
                           str(demo_out / "traffic_facilities.json")],
-                         capture_output=True, text=True)
+                         capture_output=True, text=True, encoding='utf-8')
     assert ok2.returncode == 0
 
 
@@ -146,14 +146,14 @@ def test_facility_generation_other_junction(demo_out, tmp_path):
            "cross_left_m": -5.0, "cross_right_m": 5.0,
            "refuge_width_m": 1.2}
     cfg_path = tmp_path / "junction2.json"
-    cfg_path.write_text(json.dumps(cfg, ensure_ascii=False))
+    cfg_path.write_text(json.dumps(cfg, ensure_ascii=False), encoding='utf-8')
     for script, outfile in [("pedestrian_safety.py", "traffic_facilities.json"),
                             ("road_markings.py", "road_markings.json")]:
         subprocess.run([sys.executable, str(ROOT / "src" / script),
                         "--scene", str(demo_out / "scene.json"),
                         "--junction-config", str(cfg_path),
                         "--out-dir", str(tmp_path)], check=True,
-                       capture_output=True, text=True)
-        data = json.loads((tmp_path / outfile).read_text())
+                       capture_output=True, text=True, encoding='utf-8')
+        data = json.loads((tmp_path / outfile).read_text(encoding='utf-8'))
         key = "facilities" if "facilities" in data else "markings"
         assert len(data[key]) > 0

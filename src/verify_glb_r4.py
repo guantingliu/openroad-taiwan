@@ -4,6 +4,12 @@
 用法：python src/verify_glb_r4.py <file.glb> [--expected-facilities N]
 未給 --expected-facilities 時依 GLB 實際設施 node 數驗證，不固定件數。"""
 import argparse, json, struct, collections, math, pathlib, sys
+import sys as _sys  # Windows cp1252/cp950 console: force UTF-8 output
+try:
+    _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 _ap = argparse.ArgumentParser(description="GLB 獨立驗證")
 _ap.add_argument("path", nargs="?", default=str(ROOT / "examples/components/scene_components.glb"))
@@ -15,7 +21,7 @@ _args = _ap.parse_args()
 path = _args.path
 _expected = _args.expected_facilities
 if _expected is None and _args.facilities_json:
-    _expected = len(json.load(open(_args.facilities_json)).get("facilities", []))
+    _expected = len(json.load(open(_args.facilities_json, encoding='utf-8')).get("facilities", []))
 data = open(path, 'rb').read()
 magic, ver, length = struct.unpack('<III', data[:12])
 assert magic == 0x46546C67 and ver == 2 and length == len(data), 'GLB header 不符'
