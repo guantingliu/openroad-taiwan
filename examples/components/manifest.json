@@ -1,0 +1,140 @@
+{
+ "summary": {
+  "pavement": 1,
+  "sidewalks": 8,
+  "markings": 182,
+  "facilities": 39
+ },
+ "glb_nodes": [
+  "pavement",
+  "sidewalks",
+  "markings",
+  "facilities:FAC-IMP-001",
+  "facilities:FAC-IMP-002",
+  "facilities:FAC-IMP-003",
+  "facilities:FAC-IMP-004",
+  "facilities:FAC-IMP-005",
+  "facilities:FAC-IMP-006",
+  "facilities:FAC-IMP-007",
+  "facilities:FAC-IMP-008",
+  "facilities:FAC-IMP-009",
+  "facilities:FAC-IMP-010",
+  "facilities:FAC-IMP-011",
+  "facilities:FAC-IMP-012",
+  "facilities:FAC-IMP-013",
+  "facilities:FAC-IMP-014",
+  "facilities:FAC-IMP-015",
+  "facilities:FAC-IMP-016",
+  "facilities:FAC-IMP-017",
+  "facilities:FAC-IMP-018",
+  "facilities:FAC-IMP-019",
+  "facilities:FAC-IMP-020",
+  "facilities:FAC-IMP-021",
+  "facilities:FAC-IMP-022",
+  "facilities:FAC-IMP-023",
+  "facilities:FAC-IMP-024",
+  "facilities:FAC-IMP-025",
+  "facilities:FAC-IMP-026",
+  "facilities:FAC-IMP-027",
+  "facilities:FAC-IMP-028",
+  "facilities:FAC-IMP-029",
+  "facilities:FAC-IMP-030",
+  "facilities:FAC-IMP-031",
+  "facilities:FAC-IMP-032",
+  "facilities:FAC-IMP-033",
+  "facilities:FAC-IMP-034",
+  "facilities:FAC-IMP-035",
+  "facilities:FAC-IMP-036",
+  "facilities:FAC-IMP-037",
+  "facilities:FAC-IMP-038",
+  "facilities:FAC-IMP-039"
+ ],
+ "glb_bytes": 865908,
+ "glb_file": "scene_components.glb",
+ "construction_range_m": 300.0,
+ "unit": "m",
+ "up": "Y",
+ "elevation_estimate_m": {
+  "-1": -5.5,
+  "0": 0.0,
+  "1": 5.5,
+  "2": 11.0
+ },
+ "boundary_nodes_true_intersections": 0,
+ "boundary_dist_error_max_m": 0.0,
+ "boundary_error_note": "pos_m 四捨五入至 mm 後距原點與施工半徑之實際最大誤差",
+ "stats": {
+  "facilities_exported": {
+   "curb_extension": 4,
+   "refuge_island": 2,
+   "bollard": 16,
+   "curb_ramp": 8,
+   "pedestrian_signal": 4,
+   "pedestrian_guardrail": 4,
+   "raised_crosswalk": 1
+  },
+  "facilities_total": 39,
+  "parking_inside_300m": 0,
+  "parking_outside_capture_only": 0
+ },
+ "glb_verify": {
+  "pavement": {
+   "triangles": 140,
+   "vertices": 420,
+   "holes_preserved": 0,
+   "shape_area_m2": 9261.23,
+   "top_triangulated_area_m2": 9261.23,
+   "area_diff_pct": 0.0,
+   "nonmanifold_edges": 0,
+   "winding_inconsistent_directed_edges": 0,
+   "top_faces_normal_up": "34/34",
+   "bottom_faces_normal_down": "34/34",
+   "signed_volume_m3": 1852.25,
+   "y_range_m": [
+    0.0,
+    0.2
+   ]
+  },
+  "sidewalks": {
+   "triangles": 160,
+   "vertices": 480,
+   "holes_preserved": 0,
+   "shape_area_m2": 3048.29,
+   "top_triangulated_area_m2": 3048.29,
+   "area_diff_pct": 0.0,
+   "nonmanifold_edges": 0,
+   "winding_inconsistent_directed_edges": 0,
+   "top_faces_normal_up": "32/32",
+   "bottom_faces_normal_down": "32/32",
+   "signed_volume_m3": 365.8,
+   "y_range_m": [
+    0.0,
+    0.12
+   ]
+  },
+  "markings": {
+   "triangles": 3016,
+   "vertices": 9048,
+   "holes_preserved": 10,
+   "shape_area_m2": 611.84,
+   "top_triangulated_area_m2": 611.84,
+   "area_diff_pct": 0.0,
+   "nonmanifold_edges": 0,
+   "winding_inconsistent_directed_edges": 0,
+   "top_faces_normal_up": "675/689",
+   "bottom_faces_normal_down": "675/689",
+   "signed_volume_m3": 12.24,
+   "y_range_m": [
+    0.12,
+    0.22
+   ]
+  },
+  "facilities": {
+   "independent_nodes": 39,
+   "triangles": 6260,
+   "nonmanifold_edges": 0,
+   "winding_inconsistent_directed_edges": 0,
+   "signed_volume_m3": 20.18
+  }
+ }
+}

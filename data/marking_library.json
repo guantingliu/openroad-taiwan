@@ -1,0 +1,1681 @@
+{
+ "meta": {
+  "title": "參數化標線組件庫",
+  "date": "2026-12-15",
+  "regulation_version": "民國115年3月11日修正（第207條）",
+  "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014",
+  "note": "與 regulation_db.json 共用 schema；生成方式見 road_markings.py"
+ },
+ "markings": [
+  {
+   "component_id": "MK-W01",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "路寬變更線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第155條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃",
+    "line_width_m": 0.1,
+    "gap_m": 0.1,
+    "note": "變黃實線或黃虛+黃實；緩和區間線連接，縮減起點直線≥安全停車視距、終點≥20m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止超車、謹慎行車",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W02",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "近障礙物線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第156條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "依表（待查證）",
+    "note": "單/雙實線或Y型，與障礙物邊緣保持0.3-0.6m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止超車",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W03",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "近鐵路平交道線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第157條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "交叉線寬0.4m長6m交角37°；橫向虛線寬0.6m段0.6間0.4；停止線寬0.3m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止超車、平交道前停看聽",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W04",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "調撥車道線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第158條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "pattern": "雙白虛線",
+    "segment_m": 4,
+    "gap_m": 6,
+    "line_width_m": 0.1,
+    "spacing_m": 0.1
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "依車道管制號誌行駛",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W05",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "減速標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第159條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": 0.1,
+    "gap_m": 0.2,
+    "group": 6,
+    "note": "厚≤0.6cm，每30-50m一組"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "減速慢行",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W06",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "視覺化減速標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第159條之1",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "長1.0m寬0.2-0.3m平行四邊形斜45°，距車道線0.05-0.10m，間隔1.0m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "減速慢行",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W07",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "路中障礙物體線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第160條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃黑相間斜紋",
+    "line_width_m": "0.10-0.30",
+    "angle_deg": 45,
+    "height_m": 1.8
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "提高警覺",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W08",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "路旁障礙物體線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第161條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃黑相間斜紋（護欄/緣石/行道樹得白色）",
+    "line_width_m": "0.10-0.30",
+    "angle_deg": 45,
+    "height_m": 1.8
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "提高警覺",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W09",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "反光導標及危險標記",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第162條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "note": "設置表待查證（間距依表）"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "夜間導引",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W10",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "「慢」標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第163條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "接近斑馬紋穿越道50m等處"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "減速慢行",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W11",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "「鐵路」標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第157條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "平交道警告",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-W12",
+   "category": "marking",
+   "subcategory": "警告標線",
+   "name_zh": "通學區起（終）點標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第163條之1",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃底黑字",
+    "note": "配合速限標字，得標上下學時段"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "當心兒童行人、依速限",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P01",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "分向限制線（雙黃實線）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第165條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃",
+    "pattern": "雙黃實線",
+    "line_width_m": 0.1,
+    "spacing_m": 0.1,
+    "note": "中央分向島兩側單黃實線距島≥0.10m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止跨越、禁止迴轉",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P02",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "禁止超車線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第166條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃",
+    "note": "雙向=雙黃實線；單向=黃實+黃虛間隔0.10m，實線側禁超"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "實線側禁止超車",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P03",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "禁止變換車道線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第167條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "雙邊=雙白實線；單邊=白實+白虛間隔0.10m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "實線側禁止變換車道",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P04",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "禁止停車線（黃線）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第168條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃",
+    "line_width_m": 0.1,
+    "note": "緣石正面/頂面為原則；禁止時間每日7-20時，延長縮短以標字標誌標示；「禁止停車」標字0.3m正方每20-50m一組"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止停車（時段管制）",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P05",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "禁止臨時停車線（紅線）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第169條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "紅",
+    "line_width_m": 0.1,
+    "note": "全日24小時，縮短以標誌附牌標示；標字同黃線規格"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止臨時停車",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P06",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "停止線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第170條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": "0.30-0.40",
+    "note": "與行人穿越道淨距2-3m（最小1m）；114.下游 3D 整合0修正後新設重繪依此"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "紅燈/停車再開時停於線前",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P07",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "槽化線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第171條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "與連接之分向/車道線相同",
+    "note": "單實線/Y型線寬0.15m；斜紋邊線0.15m、斜紋寬0.20m間隔0.30m斜45°"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止跨越、循指示路線",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P08",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "讓路線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第172條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "倒三角形；未設穿越道加雙白虛線間隔0.3m段0.6m寬0.3m距0.4m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "減速或停車讓幹線先行",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P09",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "網狀線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第173條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃",
+    "note": "外圍線寬0.20m，內線斜45°寬0.10m間隔1-5m；設號誌路口不劃設"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "範圍內禁止暫停、保持淨空",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P10",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "車種專用車道標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第174條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白菱形",
+    "note": "菱形縱2.5m橫1.0m線寬0.15m，每30-60m一組；機車道鋪面得藍色、自行車磚紅色"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "僅限指定車種",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P11",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "機車優先車道標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第174條之1（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "白實線+機車圖形+「機車優先」標字"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "機車優先，他車不得占用",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P12",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "機慢車停等區線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第174條之2（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "長方形，橫線寬0.20m縱線0.10/0.15m，縱深2.5-6m；速限≤60且設號誌路口停止線後方"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "紅燈機慢車停等，他車不得停留",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P13",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "人行道標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第174條之3（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "綠色鋪面得上色",
+    "note": "與車道以路面邊線分隔；113.7.22後新設採成人牽兒童圖示"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "僅限行人",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P14",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "自行車優先車道標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第174條之4（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "雙白實線間隔≥1.2m+自行車圖形+標字；路口及公車站前後2m不得劃設"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "自行車優先，行人穿越優先",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P15",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "車種專用車道標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第175條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "公車/大客車/大貨車/機車/自行車/高乘載專用"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "僅限指定車種",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P16",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "行車方向專用車道標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第176條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "左彎/右彎/直行專用，每30m一組"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "依指定方向行駛",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P17",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "「停」標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第177條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "停車再開",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P18",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "「禁行機車」標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第178條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "大型重機以外機車禁行該車道",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P19",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "速度限制標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第179條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃數字"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "不得超速",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P20",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "「禁止變換車道」標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第167條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "禁止變換車道",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-P21",
+   "category": "marking",
+   "subcategory": "禁制標線",
+   "name_zh": "「越線受罰」標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第170條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "停於停止線前",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I01",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "行車分向線（黃虛線）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第182條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "黃",
+    "segment_m": 4,
+    "gap_m": 6,
+    "line_width_m": 0.1
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "靠右分向行駛",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I02",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "車道線（白虛線）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第183條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "segment_m": 4,
+    "gap_m": 6,
+    "line_width_m": 0.1
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "循車道行駛",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I03",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "路面邊線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第184條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": 0.15,
+    "note": "路口/紅黃線/人行道路段得免設"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "指示路面邊緣",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I04",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "快慢車道分隔線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第184條之1（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": 0.1,
+    "note": "近路口得採車道線約60m；慢車道繪機車+自行車圖案"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "快慢車道分流",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I05",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "左彎待轉區線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第184條之2（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "雙平行白虛線寬0.10m段距0.5m，前端停止線，距路口中心≥3m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "直行時相進入待轉",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I06",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "枕木紋行人穿越道線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第185條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白（鋪面得綠色）",
+    "note": "枕木寬0.40m間隔0.40-0.80m長2-8m，與橫交路邊緣距3-5m；視障引導線三白實線寬0.05間0.05"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "行人優先，車輛讓行",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I07",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "對角線行人穿越道線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第185條之1",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": 0.15,
+    "note": "X型平行線寬3-5m，行人專用時相路口"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "行人專用時相對角穿越",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I08",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "斑馬紋行人穿越道線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第186條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白（鋪面得綠色）",
+    "note": "平行實線距3-8m寬0.10m，斜紋寬距0.40m斜45°；距最近穿越設施≥200m；配合行人穿越道號誌+當心行人標誌"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "行人優先，車輛暫停讓行",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I09",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "自行車穿越道線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第186條之1（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": 0.1,
+    "note": "雙實線間隔≥1.2m，出入口繪自行車圖案"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "自行車穿越範圍",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I10",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "公路行車安全距離辨識標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第187條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "橫向虛線寬0.15m段0.5間0.5，每50m一條三條一組；隧道楔形寬0.25m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "保持安全距離",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I11",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "指向線（箭頭）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第188條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "直行/轉彎/分岔/轉出四式；分流式兩箭頭距0.5-1.5m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "依箭頭方向行駛",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I12",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "車道縮減標線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第188條之1",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白箭頭",
+    "note": "每30-50m一處"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "匯入鄰近車道",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I13",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "自行車路線指示線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第188條之2",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白（輔助線藍）",
+    "note": "長方形線寬0.20m二條一組間隔1.5m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "自行車路線導引",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I14",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "路口行車導引線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第189條（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "segment_m": 0.5,
+    "gap_m": 0.5,
+    "line_width_m": 0.1
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "導引直行轉彎界限",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I15",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "穿越虛線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第189條之1（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "segment_m": 1,
+    "gap_m": 2,
+    "line_width_m": "0.15或0.30"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "匯入匯出讓主線先行",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I16",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "大眾捷運系統車輛行駛界線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第189條之2（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白（內鋪面得黃色）",
+    "segment_m": 1,
+    "gap_m": 2,
+    "line_width_m": 0.1
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "避讓捷運車輛",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I17",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "車輛停放線（停車格）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第190條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": 0.1,
+    "note": "機車非車道得0.05m；身障車位寬≥3.3m（平行除外）繪圖案；專用車位標字圖案"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "依格位停放",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I18",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "機慢車左（右）轉待轉區線",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第191條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "line_width_m": 0.15,
+    "note": "停止線前端/枕木紋前方；前緣不超橫交路邊緣，後緣距穿越道≥0.5m"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "機慢車兩段轉彎待轉",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I19",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "地名路名方向指示標字",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第192條",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "color": "白",
+    "note": "前方標繪箭頭"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "方向指示",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  },
+  {
+   "component_id": "MK-I20",
+   "category": "marking",
+   "subcategory": "指示標線",
+   "name_zh": "路面標記（點狀線/反光標記）",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則",
+    "article": "第152條（條號待核對）",
+    "version": "民國115年3月11日修正（第207條）",
+    "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"
+   },
+   "official_legend": "官方圖例參照法規附件圖（不複製圖檔）；本庫以程式參數化繪製",
+   "standard": {
+    "note": "加點直徑≥5cm；點狀線≥10cm；頂高一般道路≤2.5cm高速公路≤1.9cm，交通島輔助≤7.5cm"
+   },
+   "generation_2d": "參數化幾何生成（線段/斜紋填充/圖形，見 marking_library.json）",
+   "generation_3d": "待2D驗收後分批",
+   "auto_placement": "依設置條件自動判斷（待實作）",
+   "traffic_behavior": {
+    "npc_rule": "輔助導引",
+    "applicable_vehicles": "全車種（另有規定者從其規定）"
+   },
+   "collision": {
+    "shape": "none（標線）"
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "待實作",
+   "test_record": "未測試"
+  }
+ ]
+}

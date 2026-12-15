@@ -1,0 +1,192 @@
+{
+ "version": 0.6,
+ "generator": "synthetic demo (fictional roads, generic origin)",
+ "elements": [
+  {
+   "type": "node",
+   "id": 1,
+   "lat": 23.5,
+   "lon": 120.998
+  },
+  {
+   "type": "node",
+   "id": 2,
+   "lat": 23.5,
+   "lon": 120.9985
+  },
+  {
+   "type": "node",
+   "id": 3,
+   "lat": 23.5,
+   "lon": 120.999
+  },
+  {
+   "type": "node",
+   "id": 4,
+   "lat": 23.5,
+   "lon": 120.9995
+  },
+  {
+   "type": "node",
+   "id": 5,
+   "lat": 23.5,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 6,
+   "lat": 23.5,
+   "lon": 121.0005
+  },
+  {
+   "type": "node",
+   "id": 7,
+   "lat": 23.5,
+   "lon": 121.001
+  },
+  {
+   "type": "node",
+   "id": 8,
+   "lat": 23.5,
+   "lon": 121.0015
+  },
+  {
+   "type": "node",
+   "id": 9,
+   "lat": 23.5,
+   "lon": 121.002
+  },
+  {
+   "type": "node",
+   "id": 10,
+   "lat": 23.4982,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 11,
+   "lat": 23.49865,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 12,
+   "lat": 23.4991,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 13,
+   "lat": 23.49955,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 14,
+   "lat": 23.5,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 15,
+   "lat": 23.50045,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 16,
+   "lat": 23.5009,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 17,
+   "lat": 23.50135,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 18,
+   "lat": 23.5018,
+   "lon": 121.0
+  },
+  {
+   "type": "node",
+   "id": 19,
+   "lat": 23.5003,
+   "lon": 121.0004
+  },
+  {
+   "type": "node",
+   "id": 20,
+   "lat": 23.5003,
+   "lon": 121.0009
+  },
+  {
+   "type": "node",
+   "id": 21,
+   "lat": 23.5007,
+   "lon": 121.0009
+  },
+  {
+   "type": "node",
+   "id": 22,
+   "lat": 23.5007,
+   "lon": 121.0004
+  },
+  {
+   "type": "way",
+   "id": 100,
+   "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tags": {
+    "highway": "primary",
+    "name": "示範東西路",
+    "lanes": "4"
+   }
+  },
+  {
+   "type": "way",
+   "id": 101,
+   "nodes": [
+    10,
+    11,
+    12,
+    13,
+    5,
+    15,
+    16,
+    17,
+    18
+   ],
+   "tags": {
+    "highway": "secondary",
+    "name": "示範南北路",
+    "lanes": "2"
+   }
+  },
+  {
+   "type": "way",
+   "id": 102,
+   "nodes": [
+    19,
+    20,
+    21,
+    22,
+    19
+   ],
+   "tags": {
+    "building": "yes"
+   }
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<title>OpenRoad Taiwan v0.1.0-alpha 虛構示範路口 2D 道路預覽/編輯器</title>
+<style>body{margin:0;font-family:sans-serif;display:flex;height:100vh}#map{flex:1;background:#e8e4da;cursor:grab}
+#panel{width:320px;padding:12px;overflow:auto;background:#fff;border-left:1px solid #ccc;font-size:14px}
+label{display:block;margin:4px 0}input[type=number]{width:70px}button{margin:4px 2px}
+.conf1{color:#0a7}.conf2{color:#07a}.conf3{color:#a70}.conf4{color:#c33}.conf5{color:#70a}</style></head>
+<body><canvas id="map"></canvas><div id="panel">
+<h3>ROAD-ENGINE-001</h3><div>虛構示範：示範東西路 × 示範南北路（合成資料，無真實圖資，單位：公尺）</div>
+<div id="stats"></div><h4>圖層</h4><div id="layers"></div>
+<h4>選取道路</h4><div id="info">點選道路查看屬性與可信度</div>
+<div id="editor" style="display:none">
+<label>左寬 m <input type="number" id="lw" step="0.5" min="0"></label>
+<label>右寬 m <input type="number" id="rw" step="0.5" min="0"></label>
+<label>車道數 <input type="number" id="lanes" step="1" min="0"></label>
+<label>人行道 m <input type="number" id="sw" step="0.5" min="0"></label>
+<label><span id="medLabel">分隔島 m</span> <input type="number" id="med" step="0.5" min="0"></label>
+<label><input type="checkbox" id="pkL"> 左側推算停車位置</label>
+<label><input type="checkbox" id="pkR"> 右側推算停車位置</label>
+<label>路口轉角半徑 m <input type="number" id="corner" step="1" min="0" value="6"></label>
+<button id="apply">套用並鎖定（人工確認級）</button></div>
+<button id="export">匯出 overrides.json</button>
+<h4>連通性（分層）</h4><div id="conn"></div>
+<h4>建築衝突（不刪不縮不移）</h4><div id="conf"></div>
+<p>行人安全設施：紅=防撞柱、藍=防護欄、綠=庇護島、橘=人行道外推、紫=抬升穿越道、青=無障礙坡道、粉=行人號誌。「設施-改善」為改善方案示範（待專案審查確認，非現況）；現況設施待現場調查，目前為空。標線圖層可開關。</p>
+<p>資料：合成示範或使用者提供的 OSM 格式資料（真實 OSM 資料須遵守 ODbL 標示）。可信度：1政府實測 2OSM標記 3車道推算 4分類預設 5人工確認。綠色為分隔帶：雙向分離道路的分隔島在兩條單向車道之間，只有一條，路口處中斷留開口、圓頭收頭。路面為 union 融合面+轉角圓角，車道線/推算停車位置在路口中斷；黃框為推算停車位置（非真實停車格），彩色線為示範行車路徑。編輯後車道線與推算停車位置即時同步重算；融合路面、路口圓角與標線須匯出 overrides.json 後依序重跑 road_engine.py、pedestrian_safety.py、road_markings.py、export_components_r3.py、build_preview.py 更新（限制誠實標示）。R3：施工組件已真幾何裁切300m、推算停車施工區874筆/擷取區外2304筆分開、GLB保留孔洞與高架高程估算，詳 components_r3/manifest.json。</p>
+</div><script>
+const S=__SCENE__;
+const cv=document.getElementById('map'),ctx=cv.getContext('2d');
+let scale=1.2,ox=0,oy=0,sel=null,cornerR=6;
+const layers={路面:true,車道線:true,人行道:true,分隔島:true,'推算停車位置（非真實停車格）':true,建築:true,衝突:true,路口:true,高架:true,標籤:true,穿越道:true,行車路徑:true,'設施-現況':true,'設施-改善':true,行人網:false,標線:true};
+let fusedStale=false,derivedStale=false;
+function regenDerived(){ // R2-4 編輯後同步重算車道線與推算停車位置（JS端）
+ S.lane_markings=[];S.parking_points=[];
+ S.roads.forEach(r=>{const tot=r.profile[0].left_m+r.profile[0].right_m;
+  if(r.lanes>1&&r.components.lane_markings)for(let i=1;i<r.lanes;i++)
+   S.lane_markings.push({road_osm_id:r.osm_id,points:offsetLine(r.centerline,r.profile[0].left_m-tot*i/r.lanes)});
+  [[1,r.components.parking_left],[-1,r.components.parking_right]].forEach(([side,on])=>{
+   if(!on)return;const off=side>0?r.profile[0].left_m-1:-(r.profile[0].right_m-1);
+   const pts=offsetLine(r.centerline,off);
+   for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    const ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+    for(let d=3;d<L-3;d+=6){const t=d/L,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+     if(S.intersections.some(i=>!i.grade_separated&&Math.hypot(i.pos[0]-p[0],i.pos[1]-p[1])<8))continue;
+     S.parking_points.push({road_osm_id:r.osm_id,pos:p,angle_deg:ang,estimated:true,
+      kind:'推算停車位置（非真實停車格）'})}}})});
+ derivedStale=false}
+const confName={1:'政府實測',2:'OSM明確標記',3:'車道數推算',4:'道路分類預設',5:'人工確認修正'};
+let edits=[],selBands=[];
+function resize(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;if(!ox){ox=cv.width/2;oy=cv.height/2}draw()}
+addEventListener('resize',resize);
+function W(p){return[ox+p[0]*scale,oy-p[1]*scale]}
+function ribbon(pts,prof,extraL=0,extraR=0){const lp=[],rp=[];
+ pts.forEach((p,i)=>{let dx,dy;if(i==0){dx=pts[1][0]-p[0];dy=pts[1][1]-p[1]}
+ else if(i==pts.length-1){dx=p[0]-pts[i-1][0];dy=p[1]-pts[i-1][1]}
+ else{dx=pts[i+1][0]-pts[i-1][0];dy=pts[i+1][1]-pts[i-1][1]}
+ const n=Math.hypot(dx,dy)||1,nx=-dy/n,ny=dx/n;
+ lp.push([p[0]+nx*(prof[i].left_m+extraL),p[1]+ny*(prof[i].left_m+extraL)]);
+ rp.push([p[0]-nx*(prof[i].right_m+extraR),p[1]-ny*(prof[i].right_m+extraR)])});
+ return lp.concat(rp.reverse())}
+function offsetLine(pts,off){return pts.map((p,i)=>{let dx,dy;
+ if(i==0){dx=pts[1][0]-p[0];dy=pts[1][1]-p[1]}else if(i==pts.length-1){dx=p[0]-pts[i-1][0];dy=p[1]-pts[i-1][1]}
+ else{dx=pts[i+1][0]-pts[i-1][0];dy=pts[i+1][1]-pts[i-1][1]}
+ const n=Math.hypot(dx,dy)||1;return[p[0]-dy/n*off,p[1]+dx/n*off]})}
+function poly(pts,fill,stroke){ctx.beginPath();pts.forEach((p,i)=>{const q=W(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});
+ ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function line(pts,color,dash,w=1){ctx.beginPath();ctx.setLineDash(dash||[]);ctx.lineWidth=w;
+ pts.forEach((p,i)=>{const q=W(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([])}
+const conflictB=new Set(S.conflicts.map(c=>c.building_osm_id));
+function polyRings(rings,fill,stroke){ctx.beginPath();
+ rings.forEach(ring=>{ring.forEach((p,i)=>{const q=W(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath()});
+ if(fill){ctx.fillStyle=fill;ctx.fill('evenodd')}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);
+ // R2-1 擷取範圍(400m,灰虛線) vs 施工範圍(300m,藍實線)
+ [[(S.meta.capture_range||{}).radius_m||400,'#888',[8,8],'擷取範圍400m'],
+  [(S.meta.construction_range||{}).radius_m||300,'#06c',null,'施工範圍300m']].forEach(([r,col,dash,lab])=>{
+  ctx.beginPath();ctx.setLineDash(dash||[]);ctx.strokeStyle=col;ctx.lineWidth=1.5;
+  ctx.arc(ox,oy,r*scale,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=col;ctx.font='13px sans-serif';ctx.fillText(lab,ox+r*scale*0.71,oy-r*scale*0.71)});
+ if(layers.建築)S.buildings.forEach(b=>poly(b.polygon,layers.衝突&&conflictB.has(b.osm_id)?'rgba(255,60,60,.55)':'#c9b8a3','#8a7a63'));
+ const useFused=!fusedStale&&S.pavement_surfaces;
+ if(useFused){
+  // 路口幾何融合面: 路面 union+轉角圓角、人行道連續轉角（引擎 shapely 批次生成）
+  if(layers.人行道)(S.sidewalk_surfaces||[]).forEach(s=>{if(layers.高架||s.layer==0)
+   s.polygons.forEach(p=>polyRings(p,'#d8d2c4'))});
+  if(layers.路面)[...S.pavement_surfaces].sort((a,b)=>a.layer-b.layer).forEach(s=>{
+   if(!layers.高架&&s.layer>0)return;
+   s.polygons.forEach(p=>polyRings(p,s.layer>0?'#9aa3ad':'#6b6f76','#444'))});
+  if(sel&&layers.路面)poly(ribbon(sel.centerline,sel.profile),'rgba(91,127,166,.45)','#5b7fa6');
+  if(layers.穿越道)(S.footway_surfaces||[]).forEach(s=>{if(layers.高架||s.layer==0)
+   s.polygons.forEach(p=>polyRings(p,'rgba(255,255,255,.28)','#bbb'))});
+  if(layers.車道線)(S.lane_markings||[]).forEach(m=>line(m.points,'#fff',[6,6],1));
+  if(layers['推算停車位置（非真實停車格）'])(S.parking_points||[]).forEach(p=>{const q=W(p.pos);
+   ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(-p.angle_deg*Math.PI/180);
+   ctx.strokeStyle='#ffd24d';ctx.strokeRect(-2.5*scale,-1*scale,5*scale,2*scale);ctx.restore()});
+ }else{
+  // 編輯後融合面過期: 暫以逐段 ribbon 顯示，重跑 road_engine.py 後恢復融合
+  const roads=S.roads.filter(r=>layers.高架||r.layer==0).sort((a,b)=>a.layer-b.layer);
+  roads.forEach(r=>{const c=r.components;
+   if(layers.人行道&&c.sidewalk_m>0)poly(ribbon(r.centerline,r.profile,c.sidewalk_m,c.sidewalk_m),'#d8d2c4');
+   if(layers.路面)poly(ribbon(r.centerline,r.profile),r.layer>0?'#9aa3ad':(sel===r?'#5b7fa6':'#6b6f76'),'#444')});
+  // R2-4 編輯後同步重算的車道線與推算停車位置
+  if(layers.車道線)(S.lane_markings||[]).forEach(m=>line(m.points,'#fff',[6,6],1));
+  if(layers['推算停車位置（非真實停車格）'])(S.parking_points||[]).forEach(p=>{const q=W(p.pos);
+   ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(-p.angle_deg*Math.PI/180);
+   ctx.strokeStyle='#ffd24d';ctx.strokeRect(-2.5*scale,-1*scale,5*scale,2*scale);ctx.restore()});
+ }
+ if(layers.分隔島){
+  (S.median_bands||[]).forEach(b=>{if(layers.高架||b.layer==0)
+   (b.segments||[]).forEach(seg=>poly(seg.polygon,'#7a9a5b','#55703d'))});
+  (S.median_lines||[]).forEach(m=>line(m.points,'#7a9a5b',null,Math.max(1,m.width_m*scale)));
+ }
+ if(layers.行車路徑)(S.demo_paths||[]).forEach(p=>{line(p.points,p.color,null,2.5);
+  const q=W(p.points[p.points.length-1]);ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fill()});
+ // 行人安全設施（現況/改善分開切換）+ 標線
+ const facColor={bollard:'#e33',pedestrian_guardrail:'#36c',refuge_island:'#2a2',curb_extension:'#fa0',raised_crosswalk:'#c6c',curb_ramp:'#09c',pedestrian_signal:'#f0c'};
+ const drawFac=f=>{const g=f.geometry,col=facColor[f.type]||'#000';
+  if(g.kind==='point'){const q=W(g.local_m);ctx.beginPath();ctx.arc(q[0],q[1],Math.max(2.5,0.35*scale),0,7);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fff';ctx.stroke()}
+  else if(g.kind==='polyline')line(g.local_m,col,null,Math.max(2,0.25*scale));
+  else{poly(g.local_m,col+'88',col);
+   if(g.cut_through_local_m)poly(g.cut_through_local_m,'rgba(255,255,255,.75)',col)}};
+ if(S.traffic_facilities){
+  if(layers['設施-改善']){(S.traffic_facilities.crosswalks||[]).forEach(c=>poly(c.polygon_m,'rgba(255,255,255,.35)','#999'));
+   S.traffic_facilities.facilities.filter(f=>f.scenario==='improvement').forEach(drawFac)}
+  if(layers['設施-現況'])S.traffic_facilities.facilities.filter(f=>f.scenario==='real').forEach(drawFac);
+ }
+ if(layers.行人網&&S.pedestrian_network){const pn=S.pedestrian_network,pm={};
+  pn.nodes.forEach(n=>pm[n.id]=n.pos_m);
+  pn.edges.forEach(e=>line([pm[e.from],pm[e.to]],e.type.startsWith('crosswalk')?'#c00':'#06c',null,2));
+  pn.nodes.forEach(n=>{const q=W(n.pos_m);ctx.beginPath();ctx.arc(q[0],q[1],3,0,7);ctx.fillStyle='#06c';ctx.fill()})}
+ if(layers.標線&&S.road_markings){(S.road_markings.markings||[]).forEach(m=>{
+  const g=m.geometry;if(!g||!g.local_m)return;
+  const col=m.color_hex||'#fff';
+  if(g.kind==='polygon'){poly(g.local_m,col+'cc',null);
+   if(m.label&&scale>2){const q=W(g.local_m[0]);ctx.fillStyle='#000';ctx.font='11px sans-serif';ctx.fillText(m.label,q[0],q[1])}}
+  else if(g.kind==='polyline')line(g.local_m,col,g.dash_m?[g.dash_m[0]*scale,g.dash_m[1]*scale]:null,Math.max(1,(m.width_m||0.15)*scale));
+  else if(g.kind==='point'){const q=W(g.local_m);ctx.fillStyle=col;ctx.beginPath();ctx.arc(q[0],q[1],2.5,0,7);ctx.fill()}})}
+ if(layers.路口)S.intersections.filter(i=>!i.grade_separated&&i.degree>=3).forEach(i=>{
+  const q=W(i.pos);ctx.beginPath();ctx.arc(q[0],q[1],3,0,7);
+  ctx.fillStyle='rgba(255,140,0,.8)';ctx.fill()});
+ if(layers.標籤){ctx.fillStyle='#222';ctx.font='13px sans-serif';
+  const seen=new Set();S.roads.forEach(r=>{if(!r.name||seen.has(r.name))return;seen.add(r.name);
+   const q=W(r.centerline[Math.floor(r.centerline.length/2)]);ctx.fillText(r.name,q[0],q[1])})}
+ ctx.fillStyle='#000';ctx.fillRect(20,cv.height-30,50*scale,4);
+ ctx.fillText('50 m',20,cv.height-36);
+ ctx.fillText('N \u2191',cv.width-40,24);
+ if(fusedStale){ctx.fillStyle='#c33';ctx.font='14px sans-serif';
+  ctx.fillText('已編輯: 車道線/推算停車已同步重算; 融合路面/路口圓角/標線待匯出overrides重跑引擎',20,24)}}
+let drag=null;
+cv.onmousedown=e=>drag=[e.clientX,e.clientY,ox,oy];
+addEventListener('mouseup',()=>drag=null);
+cv.onmousemove=e=>{if(drag){ox=drag[2]+e.clientX-drag[0];oy=drag[3]+e.clientY-drag[1];draw()}};
+cv.onwheel=e=>{e.preventDefault();scale*=e.deltaY<0?1.15:0.87;draw()};
+cv.onclick=e=>{const mx=(e.offsetX-ox)/scale,my=-(e.offsetY-oy)/scale;
+ let best=null,bd=1e9;S.roads.forEach(r=>r.centerline.forEach(p=>{
+  const d=Math.hypot(p[0]-mx,p[1]-my);if(d<bd){bd=d;best=r}}));
+ if(best&&bd<25){sel=best;showInfo()}draw()};
+function showInfo(){const r=sel;document.getElementById('editor').style.display='block';
+ selBands=(S.median_bands||[]).filter(b=>b.ways.includes(r.osm_id));
+ const medTxt=selBands.length?`分隔帶（兩單向車道之間）寬 ${selBands[0].width_m}m，中心線間距 ${selBands[0].separation_median_m}m（推算，待實測）`:(r.oneway?'單向路段，無中心分隔島':`分隔島 ${r.components.median_m}m`);
+ document.getElementById('info').innerHTML=
+ `<b>${r.name||'(未命名)'}</b> ${r.class} layer=${r.layer}${r.bridge?' 橋':''}${r.oneway?' 單向':''}<br>
+  左寬 ${r.profile[0].left_m}m / 右寬 ${r.profile[0].right_m}m（中心線不假設在正中央）<br>
+  車道 ${r.lanes}，人行道 ${r.components.sidewalk_m}m，${medTxt}<br>
+  <span class="conf${r.confidence_level}">可信度 ${r.confidence_level}：${confName[r.confidence_level]}</span><br>
+  寬度來源：${r.width_source}${r.locked?'（已鎖定）':''}${r.taper?'<br>'+r.taper:''}<br>OSM way ${r.osm_id}`;
+ lw.value=r.profile[0].left_m;rw.value=r.profile[0].right_m;lanes.value=r.lanes;
+ sw.value=r.components.sidewalk_m;med.value=selBands.length?selBands[0].width_m:r.components.median_m;
+ medLabel.textContent=selBands.length?'分隔帶寬 m（兩車道之間）':'分隔島 m';
+ pkL.checked=r.components.parking_left;pkR.checked=r.components.parking_right;}
+apply.onclick=()=>{if(!sel)return;cornerR=+corner.value;fusedStale=true;derivedStale=true;
+ sel.profile.forEach(p=>{p.left_m=+lw.value;p.right_m=+rw.value});
+ sel.lanes=+lanes.value;sel.components.sidewalk_m=+sw.value;
+ if(selBands.length){selBands.forEach(b=>{b.width_m=+med.value;b.width_profile_m=b.centerline.map(()=>+med.value);b.polygon=ribbon(b.centerline,b.centerline.map(()=>({left_m:+med.value/2,right_m:+med.value/2})));b.segments=[{polygon:b.polygon}];b.locked=true;b.confidence_level=5;b.source='編輯器人工修正（待專案審查確認）'})}else sel.components.median_m=+med.value;
+ sel.components.parking_left=pkL.checked;sel.components.parking_right=pkR.checked;
+ sel.confidence_level=5;sel.locked=true;sel.width_source='編輯器人工修正（待專案審查確認）';
+ edits=edits.filter(e=>e.target.osm_id!==sel.osm_id&&!(e.target.type==='median_band'&&e.target.name===sel.name));
+ edits.push({target:{type:'way',osm_id:sel.osm_id,name:sel.name},
+  locked_fields:['profile.left_width_m','profile.right_width_m','lanes','components'],
+  values:{'profile.left_width_m':+lw.value,'profile.right_width_m':+rw.value,lanes:+lanes.value,
+   sidewalk_m:+sw.value,median_m:+med.value,parking_left:pkL.checked,parking_right:pkR.checked,corner_radius_m:cornerR},
+  reason:'平面編輯器修正',confidence_level:5,locked:true});
+ if(selBands.length)edits.push({target:{type:'median_band',name:sel.name,ways:[...new Set(selBands.flatMap(b=>b.ways))]},locked_fields:['median_band_width_m'],values:{median_band_width_m:+med.value},reason:'平面編輯器修正分隔帶寬度（兩車道之間）',confidence_level:5,locked:true});
+ regenDerived();showInfo();draw()};
+document.getElementById('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify({version:1,overrides:edits},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='overrides.json';a.click()};
+Object.keys(layers).forEach(k=>{const l=document.createElement('label');
+ l.innerHTML=`<input type="checkbox" checked> ${k}`;
+ l.querySelector('input').onchange=e=>{layers[k]=e.target.checked;draw()};
+ document.getElementById('layers').appendChild(l)});
+stats.innerHTML=`道路 ${S.roads.length} 段、建築 ${S.buildings.length} 棟、路口 ${S.intersections.length}（立體分層 ${S.intersections.filter(i=>i.grade_separated).length}）、衝突 ${S.conflicts.length} 筆、分隔帶 ${(S.median_bands||[]).length} 條（路口開口 ${(S.junction_report?S.junction_report.median_openings.length:0)} 處、轉角圓角 ${(S.junction_report?S.junction_report.fillet_corners:0)} 處、通行測試 ${(S.junction_report?S.junction_report.traffic_tests.filter(t=>t.pass).length:0)}/${(S.junction_report?S.junction_report.traffic_tests.length:0)} 通過）`;
+conn.innerHTML=Object.entries(S.connectivity_by_layer).map(([k,v])=>`layer ${k}：節點 ${v.nodes}、連通分量 ${v.components}、最大 ${v.largest}`).join('<br>');
+conf.innerHTML=S.conflicts.slice(0,15).map(c=>`建築 ${c.building_osm_id} × ${c.road_name} ${c.component} 重疊 ${c.overlap_m2} m²（${c.road_confidence}）`).join('<br>')||'無';
+resize();
+</script></body></html>

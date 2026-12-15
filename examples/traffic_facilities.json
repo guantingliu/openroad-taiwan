@@ -1,0 +1,3502 @@
+{
+ "meta": {
+  "title": "交通設施資料庫（行人安全及防撞系統）",
+  "date": "2026-12-15",
+  "scenario_policy": "real=真實現況 / improvement=模擬改善方案，分開管理",
+  "real_facilities_note": "OSM 原始資料無號誌/防撞設施標記，現況設施為空，待現場調查；不得將示範標為現況",
+  "coordinate_system": {
+   "local": "區域公尺（原點見 scene.json meta.center）",
+   "wgs84": "經緯度",
+   "unit": "m"
+  },
+  "junction_frame": {
+   "center_m": [
+    0.0,
+    0.0
+   ],
+   "u_main_road": [
+    1.0,
+    0.0
+   ],
+   "v_cross_road": [
+    0.0,
+    1.0
+   ],
+   "main_carriageway_separation_m": 0.0,
+   "main_edge_b_m": 7.5
+  },
+  "schema_note": "組件定義與實例欄位與標線、法規盤點共用統一 schema"
+ },
+ "component_definitions": [
+  {
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則／市區道路及附屬工程設計規範",
+    "article": "待法規盤點查證",
+    "version": "待查證"
+   },
+   "standard": {
+    "diameter_m": 0.16,
+    "height_m": 0.9,
+    "color": "黃黑相間或反光標示（參數）"
+   },
+   "generation_2d": "圓形符號+碰撞圓",
+   "generation_3d": "圓柱擠出（半徑/高度參數）",
+   "auto_placement": "路口轉角、人行道外推鼻端、庇護島端部，避開穿越道與坡道淨寬",
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "幾何檢查：不侵入穿越道/坡道走廊"
+  },
+  {
+   "component_id": "FAC-GUARDRAIL",
+   "category": "facility",
+   "type": "pedestrian_guardrail",
+   "name_zh": "行人防護欄",
+   "regulation": {
+    "law": "市區道路及附屬工程設計規範（待法規盤點查證）",
+    "article": "待查證",
+    "version": "待查證"
+   },
+   "standard": {
+    "height_m": 1.1,
+    "color": "金屬原色/參數"
+   },
+   "generation_2d": "折線+寬度帶",
+   "generation_3d": "立柱+橫桿沿線掃掠",
+   "auto_placement": "幹道人行道邊緣、穿越道兩側引導段，穿越道與出入口留缺口",
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true,
+    "note": "引導行人至穿越道，缺口處可通行"
+   },
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 1.1
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "幾何檢查：不阻擋穿越道/坡道"
+  },
+  {
+   "component_id": "FAC-REFUGE",
+   "category": "facility",
+   "type": "refuge_island",
+   "name_zh": "行人庇護島",
+   "regulation": {
+    "law": "市區道路及附屬工程設計規範（待法規盤點查證）",
+    "article": "待查證",
+    "version": "待查證"
+   },
+   "standard": {
+    "width_m": 2.0,
+    "height_m": 0.15,
+    "cut_through_width_m": 1.8
+   },
+   "generation_2d": "圓頭矩形面-穿越切口",
+   "generation_3d": "擠出平台+圓頭+切口坡道",
+   "auto_placement": "雙向分離道路分隔帶開口端部、長穿越道中點，寬度不足時局部加寬（車道重分配）",
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "行人二段穿越停等；切口供無障礙通行"
+   },
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "幾何檢查：切口淨寬、車道剩餘寬度警告"
+  },
+  {
+   "component_id": "FAC-CURB-EXT",
+   "category": "facility",
+   "type": "curb_extension",
+   "name_zh": "人行道外推",
+   "regulation": {
+    "law": "市區道路及附屬工程設計規範（待法規盤點查證）",
+    "article": "待查證",
+    "version": "待查證"
+   },
+   "standard": {
+    "depth_m": 1.8,
+    "height_m": 0.15
+   },
+   "generation_2d": "矩形面（占用停車帶）",
+   "generation_3d": "擠出平台+路緣石",
+   "auto_placement": "路口轉角占用停車帶縮短穿越距離，不得侵入行車道",
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "縮短穿越距離、改善視距；行人等候區"
+   },
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "幾何檢查：侵入深度、穿越距離縮短量"
+  },
+  {
+   "component_id": "FAC-RAISED-CW",
+   "category": "facility",
+   "type": "raised_crosswalk",
+   "name_zh": "抬升式行人穿越道",
+   "regulation": {
+    "law": "市區道路及附屬工程設計規範（待法規盤點查證）",
+    "article": "待查證",
+    "version": "待查證"
+   },
+   "standard": {
+    "height_m": 0.1,
+    "vehicle_ramp_slope": "1:10（參數）"
+   },
+   "generation_2d": "穿越道面+車輛引道帶",
+   "generation_3d": "抬升平台+兩側車輛坡道",
+   "auto_placement": "次要道路/巷道穿越處，不用於主要幹道主線",
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "vehicle_speed_effect": "減速",
+    "pedestrian_priority": true
+   },
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.1,
+    "vehicle_passable": true
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "幾何檢查：與防撞柱/坡道不衝突"
+  },
+  {
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "regulation": {
+    "law": "市區道路及附屬工程設計規範／建築物無障礙設施設計規範（待法規盤點查證）",
+    "article": "待查證",
+    "version": "待查證"
+   },
+   "standard": {
+    "width_m": 1.8,
+    "slope": "1:12（參數）",
+    "tactile_paving": true
+   },
+   "generation_2d": "矩形面+方向",
+   "generation_3d": "斜面擠出+警示磚",
+   "auto_placement": "每處穿越道兩端與庇護島切口，對齊穿越方向",
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（測試區示範）",
+   "test_record": "幾何檢查：坡道走廊淨空"
+  },
+  {
+   "component_id": "FAC-PED-SIGNAL",
+   "category": "facility",
+   "type": "pedestrian_signal",
+   "name_zh": "行人號誌",
+   "regulation": {
+    "law": "道路交通標誌標線號誌設置規則（號誌章，待 法規盤點）",
+    "article": "待查證",
+    "version": "待查證"
+   },
+   "standard": {
+    "pole_height_m": 3.0,
+    "head": "行人專用號誌燈面（參數）"
+   },
+   "generation_2d": "點符號+燈面方向",
+   "generation_3d": "燈桿圓柱+燈箱",
+   "auto_placement": "穿越道端部對向可視位置，不阻擋無障礙通道淨寬",
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "control": "行人時相（介面欄位，時制計畫待設計）"
+   },
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.12,
+    "height_m": 3.0
+   },
+   "editable": true,
+   "lockable": true,
+   "implementation_status": "部分完成（位置示範，時制未設計）",
+   "test_record": "幾何檢查：不侵入坡道走廊"
+  }
+ ],
+ "facilities": [
+  {
+   "id": "FAC-IMP-001",
+   "component_id": "FAC-CURB-EXT",
+   "category": "facility",
+   "type": "curb_extension",
+   "name_zh": "人行道外推",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    3.1,
+    10.5
+   ],
+   "position_wgs84": {
+    "lon": 121.0000304,
+    "lat": 23.500095
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      2.2,
+      7.5
+     ],
+     [
+      4.0,
+      7.5
+     ],
+     [
+      4.0,
+      13.5
+     ],
+     [
+      2.2,
+      13.5
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0000216,
+      23.5000678
+     ],
+     [
+      121.0000392,
+      23.5000678
+     ],
+     [
+      121.0000392,
+      23.5001221
+     ],
+     [
+      121.0000216,
+      23.5001221
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 6.0,
+    "width_m": 1.8,
+    "height_m": 0.15
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "縮短穿越距離、改善視距；行人等候區"
+   },
+   "editable_params": {
+    "depth_m": 1.8,
+    "length_m": 6.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NE",
+    "crossing_id": "CW-N"
+   },
+   "notes": "占用橫交路停車帶縮短穿越距離；侵入行車道與否待實測路寬確認"
+  },
+  {
+   "id": "FAC-IMP-002",
+   "component_id": "FAC-CURB-EXT",
+   "category": "facility",
+   "type": "curb_extension",
+   "name_zh": "人行道外推",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -3.1,
+    10.5
+   ],
+   "position_wgs84": {
+    "lon": 120.9999696,
+    "lat": 23.500095
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -4.0,
+      7.5
+     ],
+     [
+      -2.2,
+      7.5
+     ],
+     [
+      -2.2,
+      13.5
+     ],
+     [
+      -4.0,
+      13.5
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9999608,
+      23.5000678
+     ],
+     [
+      120.9999784,
+      23.5000678
+     ],
+     [
+      120.9999784,
+      23.5001221
+     ],
+     [
+      120.9999608,
+      23.5001221
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 6.0,
+    "width_m": 1.8,
+    "height_m": 0.15
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "縮短穿越距離、改善視距；行人等候區"
+   },
+   "editable_params": {
+    "depth_m": 1.8,
+    "length_m": 6.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NW",
+    "crossing_id": "CW-N"
+   },
+   "notes": "占用橫交路停車帶縮短穿越距離；侵入行車道與否待實測路寬確認"
+  },
+  {
+   "id": "FAC-IMP-003",
+   "component_id": "FAC-CURB-EXT",
+   "category": "facility",
+   "type": "curb_extension",
+   "name_zh": "人行道外推",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    3.1,
+    -10.5
+   ],
+   "position_wgs84": {
+    "lon": 121.0000304,
+    "lat": 23.499905
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      2.2,
+      -13.5
+     ],
+     [
+      4.0,
+      -13.5
+     ],
+     [
+      4.0,
+      -7.5
+     ],
+     [
+      2.2,
+      -7.5
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0000216,
+      23.4998779
+     ],
+     [
+      121.0000392,
+      23.4998779
+     ],
+     [
+      121.0000392,
+      23.4999322
+     ],
+     [
+      121.0000216,
+      23.4999322
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 6.0,
+    "width_m": 1.8,
+    "height_m": 0.15
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "縮短穿越距離、改善視距；行人等候區"
+   },
+   "editable_params": {
+    "depth_m": 1.8,
+    "length_m": 6.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SE",
+    "crossing_id": "CW-S"
+   },
+   "notes": "占用橫交路停車帶縮短穿越距離；侵入行車道與否待實測路寬確認"
+  },
+  {
+   "id": "FAC-IMP-004",
+   "component_id": "FAC-CURB-EXT",
+   "category": "facility",
+   "type": "curb_extension",
+   "name_zh": "人行道外推",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -3.1,
+    -10.5
+   ],
+   "position_wgs84": {
+    "lon": 120.9999696,
+    "lat": 23.499905
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -4.0,
+      -13.5
+     ],
+     [
+      -2.2,
+      -13.5
+     ],
+     [
+      -2.2,
+      -7.5
+     ],
+     [
+      -4.0,
+      -7.5
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9999608,
+      23.4998779
+     ],
+     [
+      120.9999784,
+      23.4998779
+     ],
+     [
+      120.9999784,
+      23.4999322
+     ],
+     [
+      120.9999608,
+      23.4999322
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 6.0,
+    "width_m": 1.8,
+    "height_m": 0.15
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "縮短穿越距離、改善視距；行人等候區"
+   },
+   "editable_params": {
+    "depth_m": 1.8,
+    "length_m": 6.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SW",
+    "crossing_id": "CW-S"
+   },
+   "notes": "占用橫交路停車帶縮短穿越距離；侵入行車道與否待實測路寬確認"
+  },
+  {
+   "id": "FAC-IMP-005",
+   "component_id": "FAC-REFUGE",
+   "category": "facility",
+   "type": "refuge_island",
+   "name_zh": "行人庇護島",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    10.0,
+    0.0
+   ],
+   "position_wgs84": {
+    "lon": 121.000098,
+    "lat": 23.5
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      7.0,
+      -0.45
+     ],
+     [
+      13.0,
+      -0.45
+     ],
+     [
+      13.0,
+      0.45
+     ],
+     [
+      7.0,
+      0.45
+     ]
+    ],
+    "cut_through_local_m": [
+     [
+      9.1,
+      -0.45
+     ],
+     [
+      10.9,
+      -0.45
+     ],
+     [
+      10.9,
+      0.45
+     ],
+     [
+      9.1,
+      0.45
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0000686,
+      23.4999959
+     ],
+     [
+      121.0001273,
+      23.4999959
+     ],
+     [
+      121.0001273,
+      23.5000041
+     ],
+     [
+      121.0000686,
+      23.5000041
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 6.0,
+    "width_m": 0.9,
+    "height_m": 0.15,
+    "cut_through_width_m": 1.8
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "行人二段穿越停等；切口供無障礙通行"
+   },
+   "editable_params": {
+    "length_m": 6.0,
+    "width_m": 0.9,
+    "cut_through_width_m": 1.8
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-E",
+    "median_width_m": 1.5
+   },
+   "notes": "島寬依路口參數 refuge_width_m，須≤分隔帶寬才不侵入車道；加寬需車道重分配，待專案審查確認"
+  },
+  {
+   "id": "FAC-IMP-006",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    7.4,
+    0.0
+   ],
+   "position_wgs84": {
+    "lon": 121.0000725,
+    "lat": 23.5
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     7.4,
+     0.0
+    ],
+    "wgs84": [
+     [
+      121.0000725,
+      23.5
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-E",
+    "refuge_island": true
+   },
+   "notes": "庇護島端部防護"
+  },
+  {
+   "id": "FAC-IMP-007",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    12.6,
+    0.0
+   ],
+   "position_wgs84": {
+    "lon": 121.0001234,
+    "lat": 23.5
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     12.6,
+     0.0
+    ],
+    "wgs84": [
+     [
+      121.0001234,
+      23.5
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-E",
+    "refuge_island": true
+   },
+   "notes": "庇護島端部防護"
+  },
+  {
+   "id": "FAC-IMP-008",
+   "component_id": "FAC-REFUGE",
+   "category": "facility",
+   "type": "refuge_island",
+   "name_zh": "行人庇護島",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -10.0,
+    0.0
+   ],
+   "position_wgs84": {
+    "lon": 120.999902,
+    "lat": 23.5
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -13.0,
+      -0.45
+     ],
+     [
+      -7.0,
+      -0.45
+     ],
+     [
+      -7.0,
+      0.45
+     ],
+     [
+      -13.0,
+      0.45
+     ]
+    ],
+    "cut_through_local_m": [
+     [
+      -10.9,
+      -0.45
+     ],
+     [
+      -9.1,
+      -0.45
+     ],
+     [
+      -9.1,
+      0.45
+     ],
+     [
+      -10.9,
+      0.45
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9998727,
+      23.4999959
+     ],
+     [
+      120.9999314,
+      23.4999959
+     ],
+     [
+      120.9999314,
+      23.5000041
+     ],
+     [
+      120.9998727,
+      23.5000041
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 6.0,
+    "width_m": 0.9,
+    "height_m": 0.15,
+    "cut_through_width_m": 1.8
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.15,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "行人二段穿越停等；切口供無障礙通行"
+   },
+   "editable_params": {
+    "length_m": 6.0,
+    "width_m": 0.9,
+    "cut_through_width_m": 1.8
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-W",
+    "median_width_m": 1.5
+   },
+   "notes": "島寬依路口參數 refuge_width_m，須≤分隔帶寬才不侵入車道；加寬需車道重分配，待專案審查確認"
+  },
+  {
+   "id": "FAC-IMP-009",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -12.6,
+    0.0
+   ],
+   "position_wgs84": {
+    "lon": 120.9998766,
+    "lat": 23.5
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -12.6,
+     0.0
+    ],
+    "wgs84": [
+     [
+      120.9998766,
+      23.5
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-W",
+    "refuge_island": true
+   },
+   "notes": "庇護島端部防護"
+  },
+  {
+   "id": "FAC-IMP-010",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -7.4,
+    0.0
+   ],
+   "position_wgs84": {
+    "lon": 120.9999275,
+    "lat": 23.5
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -7.4,
+     0.0
+    ],
+    "wgs84": [
+     [
+      120.9999275,
+      23.5
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-W",
+    "refuge_island": true
+   },
+   "notes": "庇護島端部防護"
+  },
+  {
+   "id": "FAC-IMP-011",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    4.7,
+    8.2
+   ],
+   "position_wgs84": {
+    "lon": 121.000046,
+    "lat": 23.5000742
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     4.7,
+     8.2
+    ],
+    "wgs84": [
+     [
+      121.000046,
+      23.5000742
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NE"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-012",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    5.6,
+    8.1
+   ],
+   "position_wgs84": {
+    "lon": 121.0000549,
+    "lat": 23.5000733
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     5.6,
+     8.1
+    ],
+    "wgs84": [
+     [
+      121.0000549,
+      23.5000733
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NE"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-013",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    4.6,
+    9.3
+   ],
+   "position_wgs84": {
+    "lon": 121.0000451,
+    "lat": 23.5000841
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     4.6,
+     9.3
+    ],
+    "wgs84": [
+     [
+      121.0000451,
+      23.5000841
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NE"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-014",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -4.7,
+    8.2
+   ],
+   "position_wgs84": {
+    "lon": 120.999954,
+    "lat": 23.5000742
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -4.7,
+     8.2
+    ],
+    "wgs84": [
+     [
+      120.999954,
+      23.5000742
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NW"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-015",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -5.6,
+    8.1
+   ],
+   "position_wgs84": {
+    "lon": 120.9999451,
+    "lat": 23.5000733
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -5.6,
+     8.1
+    ],
+    "wgs84": [
+     [
+      120.9999451,
+      23.5000733
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NW"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-016",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -4.6,
+    9.3
+   ],
+   "position_wgs84": {
+    "lon": 120.9999549,
+    "lat": 23.5000841
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -4.6,
+     9.3
+    ],
+    "wgs84": [
+     [
+      120.9999549,
+      23.5000841
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NW"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-017",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    4.7,
+    -8.2
+   ],
+   "position_wgs84": {
+    "lon": 121.000046,
+    "lat": 23.4999258
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     4.7,
+     -8.2
+    ],
+    "wgs84": [
+     [
+      121.000046,
+      23.4999258
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SE"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-018",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    5.6,
+    -8.1
+   ],
+   "position_wgs84": {
+    "lon": 121.0000549,
+    "lat": 23.4999267
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     5.6,
+     -8.1
+    ],
+    "wgs84": [
+     [
+      121.0000549,
+      23.4999267
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SE"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-019",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    4.6,
+    -9.3
+   ],
+   "position_wgs84": {
+    "lon": 121.0000451,
+    "lat": 23.4999159
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     4.6,
+     -9.3
+    ],
+    "wgs84": [
+     [
+      121.0000451,
+      23.4999159
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SE"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-020",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -4.7,
+    -8.2
+   ],
+   "position_wgs84": {
+    "lon": 120.999954,
+    "lat": 23.4999258
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -4.7,
+     -8.2
+    ],
+    "wgs84": [
+     [
+      120.999954,
+      23.4999258
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SW"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-021",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -5.6,
+    -8.1
+   ],
+   "position_wgs84": {
+    "lon": 120.9999451,
+    "lat": 23.4999267
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -5.6,
+     -8.1
+    ],
+    "wgs84": [
+     [
+      120.9999451,
+      23.4999267
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SW"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-022",
+   "component_id": "FAC-BOLLARD",
+   "category": "facility",
+   "type": "bollard",
+   "name_zh": "防撞柱",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -4.6,
+    -9.3
+   ],
+   "position_wgs84": {
+    "lon": 120.9999549,
+    "lat": 23.4999159
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -4.6,
+     -9.3
+    ],
+    "wgs84": [
+     [
+      120.9999549,
+      23.4999159
+     ]
+    ]
+   },
+   "dimensions": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "height_m": 0.9,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.08,
+    "height_m": 0.9,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": false,
+    "note": "阻擋車輛侵入人行空間；行人可繞行，須保留淨寬"
+   },
+   "editable_params": {
+    "diameter_m": 0.16,
+    "height_m": 0.9
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SW"
+   },
+   "notes": "轉角防車輛切角侵入人行道"
+  },
+  {
+   "id": "FAC-IMP-023",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    3.1,
+    12.0
+   ],
+   "position_wgs84": {
+    "lon": 121.0000304,
+    "lat": 23.5001086
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      2.2,
+      11.1
+     ],
+     [
+      4.0,
+      11.1
+     ],
+     [
+      4.0,
+      12.9
+     ],
+     [
+      2.2,
+      12.9
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0000216,
+      23.5001004
+     ],
+     [
+      121.0000392,
+      23.5001004
+     ],
+     [
+      121.0000392,
+      23.5001167
+     ],
+     [
+      121.0000216,
+      23.5001167
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-N"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-024",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -3.1,
+    12.0
+   ],
+   "position_wgs84": {
+    "lon": 120.9999696,
+    "lat": 23.5001086
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -4.0,
+      11.1
+     ],
+     [
+      -2.2,
+      11.1
+     ],
+     [
+      -2.2,
+      12.9
+     ],
+     [
+      -4.0,
+      12.9
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9999608,
+      23.5001004
+     ],
+     [
+      120.9999784,
+      23.5001004
+     ],
+     [
+      120.9999784,
+      23.5001167
+     ],
+     [
+      120.9999608,
+      23.5001167
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-N"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-025",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    3.1,
+    -12.0
+   ],
+   "position_wgs84": {
+    "lon": 121.0000304,
+    "lat": 23.4998914
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      2.2,
+      -12.9
+     ],
+     [
+      4.0,
+      -12.9
+     ],
+     [
+      4.0,
+      -11.1
+     ],
+     [
+      2.2,
+      -11.1
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0000216,
+      23.4998833
+     ],
+     [
+      121.0000392,
+      23.4998833
+     ],
+     [
+      121.0000392,
+      23.4998996
+     ],
+     [
+      121.0000216,
+      23.4998996
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-S"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-026",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -3.1,
+    -12.0
+   ],
+   "position_wgs84": {
+    "lon": 120.9999696,
+    "lat": 23.4998914
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -4.0,
+      -12.9
+     ],
+     [
+      -2.2,
+      -12.9
+     ],
+     [
+      -2.2,
+      -11.1
+     ],
+     [
+      -4.0,
+      -11.1
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9999608,
+      23.4998833
+     ],
+     [
+      120.9999784,
+      23.4998833
+     ],
+     [
+      120.9999784,
+      23.4998996
+     ],
+     [
+      120.9999608,
+      23.4998996
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-S"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-027",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    10.0,
+    8.5
+   ],
+   "position_wgs84": {
+    "lon": 121.000098,
+    "lat": 23.5000769
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      9.1,
+      7.5
+     ],
+     [
+      10.9,
+      7.5
+     ],
+     [
+      10.9,
+      9.5
+     ],
+     [
+      9.1,
+      9.5
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0000891,
+      23.5000678
+     ],
+     [
+      121.0001068,
+      23.5000678
+     ],
+     [
+      121.0001068,
+      23.5000859
+     ],
+     [
+      121.0000891,
+      23.5000859
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-E"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-028",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    10.0,
+    -8.5
+   ],
+   "position_wgs84": {
+    "lon": 121.000098,
+    "lat": 23.4999231
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      9.1,
+      -9.5
+     ],
+     [
+      10.9,
+      -9.5
+     ],
+     [
+      10.9,
+      -7.5
+     ],
+     [
+      9.1,
+      -7.5
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0000891,
+      23.4999141
+     ],
+     [
+      121.0001068,
+      23.4999141
+     ],
+     [
+      121.0001068,
+      23.4999322
+     ],
+     [
+      121.0000891,
+      23.4999322
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-E"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-029",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -10.0,
+    8.5
+   ],
+   "position_wgs84": {
+    "lon": 120.999902,
+    "lat": 23.5000769
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -10.9,
+      7.5
+     ],
+     [
+      -9.1,
+      7.5
+     ],
+     [
+      -9.1,
+      9.5
+     ],
+     [
+      -10.9,
+      9.5
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9998932,
+      23.5000678
+     ],
+     [
+      120.9999109,
+      23.5000678
+     ],
+     [
+      120.9999109,
+      23.5000859
+     ],
+     [
+      120.9998932,
+      23.5000859
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-W"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-030",
+   "component_id": "FAC-RAMP",
+   "category": "facility",
+   "type": "curb_ramp",
+   "name_zh": "無障礙坡道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -10.0,
+    -8.5
+   ],
+   "position_wgs84": {
+    "lon": 120.999902,
+    "lat": 23.4999231
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -10.9,
+      -9.5
+     ],
+     [
+      -9.1,
+      -9.5
+     ],
+     [
+      -9.1,
+      -7.5
+     ],
+     [
+      -10.9,
+      -7.5
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9998932,
+      23.4999141
+     ],
+     [
+      120.9999109,
+      23.4999141
+     ],
+     [
+      120.9999109,
+      23.4999322
+     ],
+     [
+      120.9998932,
+      23.4999322
+     ]
+    ]
+   },
+   "dimensions": {
+    "width_m": 1.8,
+    "length_m": 1.8,
+    "height_m": 0.15,
+    "slope": "1:12"
+   },
+   "height_m": 0.15,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.0,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "accessible": true
+   },
+   "editable_params": {
+    "width_m": 1.8,
+    "slope_ratio": 12,
+    "tactile_paving": true
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-W"
+   },
+   "notes": "對齊穿越方向，警示磚參數"
+  },
+  {
+   "id": "FAC-IMP-031",
+   "component_id": "FAC-PED-SIGNAL",
+   "category": "facility",
+   "type": "pedestrian_signal",
+   "name_zh": "行人號誌",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    5.1,
+    8.6
+   ],
+   "position_wgs84": {
+    "lon": 121.00005,
+    "lat": 23.5000778
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     5.1,
+     8.6
+    ],
+    "wgs84": [
+     [
+      121.00005,
+      23.5000778
+     ]
+    ]
+   },
+   "dimensions": {
+    "pole_diameter_m": 0.24,
+    "height_m": 3.0,
+    "heads": 2
+   },
+   "height_m": 3.0,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.12,
+    "height_m": 3.0,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "control": "行人時相（介面欄位，時制計畫待設計）"
+   },
+   "editable_params": {
+    "pole_height_m": 3.0,
+    "heads": [
+     "跨主路方向",
+     "跨橫交路方向"
+    ],
+    "phase_ref": null
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NE"
+   },
+   "notes": "位置示範；時制計畫與燈面規格待法規盤點/設計"
+  },
+  {
+   "id": "FAC-IMP-032",
+   "component_id": "FAC-PED-SIGNAL",
+   "category": "facility",
+   "type": "pedestrian_signal",
+   "name_zh": "行人號誌",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -5.1,
+    8.6
+   ],
+   "position_wgs84": {
+    "lon": 120.99995,
+    "lat": 23.5000778
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -5.1,
+     8.6
+    ],
+    "wgs84": [
+     [
+      120.99995,
+      23.5000778
+     ]
+    ]
+   },
+   "dimensions": {
+    "pole_diameter_m": 0.24,
+    "height_m": 3.0,
+    "heads": 2
+   },
+   "height_m": 3.0,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.12,
+    "height_m": 3.0,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "control": "行人時相（介面欄位，時制計畫待設計）"
+   },
+   "editable_params": {
+    "pole_height_m": 3.0,
+    "heads": [
+     "跨主路方向",
+     "跨橫交路方向"
+    ],
+    "phase_ref": null
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "NW"
+   },
+   "notes": "位置示範；時制計畫與燈面規格待法規盤點/設計"
+  },
+  {
+   "id": "FAC-IMP-033",
+   "component_id": "FAC-PED-SIGNAL",
+   "category": "facility",
+   "type": "pedestrian_signal",
+   "name_zh": "行人號誌",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    5.1,
+    -8.6
+   ],
+   "position_wgs84": {
+    "lon": 121.00005,
+    "lat": 23.4999222
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     5.1,
+     -8.6
+    ],
+    "wgs84": [
+     [
+      121.00005,
+      23.4999222
+     ]
+    ]
+   },
+   "dimensions": {
+    "pole_diameter_m": 0.24,
+    "height_m": 3.0,
+    "heads": 2
+   },
+   "height_m": 3.0,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.12,
+    "height_m": 3.0,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "control": "行人時相（介面欄位，時制計畫待設計）"
+   },
+   "editable_params": {
+    "pole_height_m": 3.0,
+    "heads": [
+     "跨主路方向",
+     "跨橫交路方向"
+    ],
+    "phase_ref": null
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SE"
+   },
+   "notes": "位置示範；時制計畫與燈面規格待法規盤點/設計"
+  },
+  {
+   "id": "FAC-IMP-034",
+   "component_id": "FAC-PED-SIGNAL",
+   "category": "facility",
+   "type": "pedestrian_signal",
+   "name_zh": "行人號誌",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -5.1,
+    -8.6
+   ],
+   "position_wgs84": {
+    "lon": 120.99995,
+    "lat": 23.4999222
+   },
+   "geometry": {
+    "kind": "point",
+    "local_m": [
+     -5.1,
+     -8.6
+    ],
+    "wgs84": [
+     [
+      120.99995,
+      23.4999222
+     ]
+    ]
+   },
+   "dimensions": {
+    "pole_diameter_m": 0.24,
+    "height_m": 3.0,
+    "heads": 2
+   },
+   "height_m": 3.0,
+   "collision": {
+    "shape": "cylinder",
+    "radius_m": 0.12,
+    "height_m": 3.0,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "control": "行人時相（介面欄位，時制計畫待設計）"
+   },
+   "editable_params": {
+    "pole_height_m": 3.0,
+    "heads": [
+     "跨主路方向",
+     "跨橫交路方向"
+    ],
+    "phase_ref": null
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "corner": "SW"
+   },
+   "notes": "位置示範；時制計畫與燈面規格待法規盤點/設計"
+  },
+  {
+   "id": "FAC-IMP-035",
+   "component_id": "FAC-GUARDRAIL",
+   "category": "facility",
+   "type": "pedestrian_guardrail",
+   "name_zh": "行人防護欄",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    17.0,
+    7.8
+   ],
+   "position_wgs84": {
+    "lon": 121.0001665,
+    "lat": 23.5000706
+   },
+   "geometry": {
+    "kind": "polyline",
+    "local_m": [
+     [
+      12.0,
+      7.8
+     ],
+     [
+      22.0,
+      7.8
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0001175,
+      23.5000706
+     ],
+     [
+      121.0002155,
+      23.5000706
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 10.0,
+    "height_m": 1.1
+   },
+   "height_m": 1.1,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 1.1,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true,
+    "note": "引導行人至穿越道，缺口處可通行"
+   },
+   "editable_params": {
+    "height_m": 1.1,
+    "post_spacing_m": 2.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "side": "北側"
+   },
+   "notes": "引導行人至穿越道，穿越道處留缺口"
+  },
+  {
+   "id": "FAC-IMP-036",
+   "component_id": "FAC-GUARDRAIL",
+   "category": "facility",
+   "type": "pedestrian_guardrail",
+   "name_zh": "行人防護欄",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -17.0,
+    7.8
+   ],
+   "position_wgs84": {
+    "lon": 120.9998335,
+    "lat": 23.5000706
+   },
+   "geometry": {
+    "kind": "polyline",
+    "local_m": [
+     [
+      -22.0,
+      7.8
+     ],
+     [
+      -12.0,
+      7.8
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9997845,
+      23.5000706
+     ],
+     [
+      120.9998825,
+      23.5000706
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 10.0,
+    "height_m": 1.1
+   },
+   "height_m": 1.1,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 1.1,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true,
+    "note": "引導行人至穿越道，缺口處可通行"
+   },
+   "editable_params": {
+    "height_m": 1.1,
+    "post_spacing_m": 2.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "side": "北側"
+   },
+   "notes": "引導行人至穿越道，穿越道處留缺口"
+  },
+  {
+   "id": "FAC-IMP-037",
+   "component_id": "FAC-GUARDRAIL",
+   "category": "facility",
+   "type": "pedestrian_guardrail",
+   "name_zh": "行人防護欄",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    17.0,
+    -7.8
+   ],
+   "position_wgs84": {
+    "lon": 121.0001665,
+    "lat": 23.4999294
+   },
+   "geometry": {
+    "kind": "polyline",
+    "local_m": [
+     [
+      12.0,
+      -7.8
+     ],
+     [
+      22.0,
+      -7.8
+     ]
+    ],
+    "wgs84": [
+     [
+      121.0001175,
+      23.4999294
+     ],
+     [
+      121.0002155,
+      23.4999294
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 10.0,
+    "height_m": 1.1
+   },
+   "height_m": 1.1,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 1.1,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true,
+    "note": "引導行人至穿越道，缺口處可通行"
+   },
+   "editable_params": {
+    "height_m": 1.1,
+    "post_spacing_m": 2.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "side": "南側"
+   },
+   "notes": "引導行人至穿越道，穿越道處留缺口"
+  },
+  {
+   "id": "FAC-IMP-038",
+   "component_id": "FAC-GUARDRAIL",
+   "category": "facility",
+   "type": "pedestrian_guardrail",
+   "name_zh": "行人防護欄",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    -17.0,
+    -7.8
+   ],
+   "position_wgs84": {
+    "lon": 120.9998335,
+    "lat": 23.4999294
+   },
+   "geometry": {
+    "kind": "polyline",
+    "local_m": [
+     [
+      -22.0,
+      -7.8
+     ],
+     [
+      -12.0,
+      -7.8
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9997845,
+      23.4999294
+     ],
+     [
+      120.9998825,
+      23.4999294
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 10.0,
+    "height_m": 1.1
+   },
+   "height_m": 1.1,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 1.1,
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": true,
+    "blocks_pedestrian": true,
+    "note": "引導行人至穿越道，缺口處可通行"
+   },
+   "editable_params": {
+    "height_m": 1.1,
+    "post_spacing_m": 2.0
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "side": "南側"
+   },
+   "notes": "引導行人至穿越道，穿越道處留缺口"
+  },
+  {
+   "id": "FAC-IMP-039",
+   "component_id": "FAC-RAISED-CW",
+   "category": "facility",
+   "type": "raised_crosswalk",
+   "name_zh": "抬升式行人穿越道",
+   "scenario": "improvement",
+   "status": "改善方案示範（待專案審查確認，非現況）",
+   "confidence": "改善方案示範，待專案審查確認",
+   "confidence_level_6": null,
+   "source": "程式參數生成（pedestrian_safety.py），路寬為分類預設低可信度",
+   "position_m": [
+    0.0,
+    -12.0
+   ],
+   "position_wgs84": {
+    "lon": 121.0,
+    "lat": 23.4998914
+   },
+   "geometry": {
+    "kind": "polygon",
+    "local_m": [
+     [
+      -2.2,
+      -15.0
+     ],
+     [
+      2.2,
+      -15.0
+     ],
+     [
+      2.2,
+      -9.0
+     ],
+     [
+      -2.2,
+      -9.0
+     ]
+    ],
+    "wgs84": [
+     [
+      120.9999784,
+      23.4998643
+     ],
+     [
+      121.0000216,
+      23.4998643
+     ],
+     [
+      121.0000216,
+      23.4999186
+     ],
+     [
+      120.9999784,
+      23.4999186
+     ]
+    ]
+   },
+   "dimensions": {
+    "length_m": 4.4,
+    "width_m": 6.0,
+    "height_m": 0.1
+   },
+   "height_m": 0.1,
+   "collision": {
+    "shape": "polygon_extrusion",
+    "height_m": 0.1,
+    "vehicle_passable": true,
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false
+   },
+   "traffic_behavior": {
+    "blocks_vehicle": false,
+    "blocks_pedestrian": false,
+    "vehicle_speed_effect": "減速",
+    "pedestrian_priority": true
+   },
+   "editable_params": {
+    "height_m": 0.1,
+    "vehicle_ramp_length_m": 1.5,
+    "vehicle_ramp_slope": "1:10"
+   },
+   "locked": false,
+   "related": {
+    "junction": "示範東西路×示範南北路（虛構合成路口）",
+    "junction_center_m": [
+     0.0,
+     0.0
+    ],
+    "crossing_id": "CW-S"
+   },
+   "notes": "次要道路減速穿越；幹道主線不採用"
+  }
+ ],
+ "crosswalks": [
+  {
+   "id": "CW-N",
+   "polygon_m": [
+    [
+     -2.2,
+     10.5
+    ],
+    [
+     2.2,
+     10.5
+    ],
+    [
+     2.2,
+     13.5
+    ],
+    [
+     -2.2,
+     13.5
+    ]
+   ],
+   "polygon_wgs84": [
+    [
+     120.9999784,
+     23.500095
+    ],
+    [
+     121.0000216,
+     23.500095
+    ],
+    [
+     121.0000216,
+     23.5001221
+    ],
+    [
+     120.9999784,
+     23.5001221
+    ]
+   ],
+   "scenario": "improvement",
+   "status": "示範位置，待專案審查確認"
+  },
+  {
+   "id": "CW-S",
+   "polygon_m": [
+    [
+     -2.2,
+     -13.5
+    ],
+    [
+     2.2,
+     -13.5
+    ],
+    [
+     2.2,
+     -10.5
+    ],
+    [
+     -2.2,
+     -10.5
+    ]
+   ],
+   "polygon_wgs84": [
+    [
+     120.9999784,
+     23.4998779
+    ],
+    [
+     121.0000216,
+     23.4998779
+    ],
+    [
+     121.0000216,
+     23.499905
+    ],
+    [
+     120.9999784,
+     23.499905
+    ]
+   ],
+   "scenario": "improvement",
+   "status": "示範位置，待專案審查確認"
+  },
+  {
+   "id": "CW-E",
+   "polygon_m": [
+    [
+     8.5,
+     -7.5
+    ],
+    [
+     11.5,
+     -7.5
+    ],
+    [
+     11.5,
+     7.5
+    ],
+    [
+     8.5,
+     7.5
+    ]
+   ],
+   "polygon_wgs84": [
+    [
+     121.0000833,
+     23.4999322
+    ],
+    [
+     121.0001126,
+     23.4999322
+    ],
+    [
+     121.0001126,
+     23.5000678
+    ],
+    [
+     121.0000833,
+     23.5000678
+    ]
+   ],
+   "scenario": "improvement",
+   "status": "示範位置，待專案審查確認"
+  },
+  {
+   "id": "CW-W",
+   "polygon_m": [
+    [
+     -11.5,
+     -7.5
+    ],
+    [
+     -8.5,
+     -7.5
+    ],
+    [
+     -8.5,
+     7.5
+    ],
+    [
+     -11.5,
+     7.5
+    ]
+   ],
+   "polygon_wgs84": [
+    [
+     120.9998874,
+     23.4999322
+    ],
+    [
+     120.9999167,
+     23.4999322
+    ],
+    [
+     120.9999167,
+     23.5000678
+    ],
+    [
+     120.9998874,
+     23.5000678
+    ]
+   ],
+   "scenario": "improvement",
+   "status": "示範位置，待專案審查確認"
+  }
+ ],
+ "validation": [
+  {
+   "check": "防撞柱/防護欄/號誌不侵入斑馬線",
+   "status": "PASS",
+   "pass": true,
+   "detail": "0 處侵入"
+  },
+  {
+   "check": "無障礙坡道走廊淨空",
+   "status": "PASS",
+   "pass": true,
+   "detail": "8 處坡道皆淨空"
+  },
+  {
+   "check": "庇護島切口淨寬 1.8m 無阻擋",
+   "status": "PASS",
+   "pass": true,
+   "detail": "2 處切口皆通暢"
+  },
+  {
+   "check": "人行道外推縮短橫交路穿越距離",
+   "status": "PASS",
+   "pass": true,
+   "detail": "8.0m -> 4.4m（外推深度 1.8m，占用停車帶；行車道侵入待實測路寬確認）"
+  },
+  {
+   "check": "庇護島不侵入車道",
+   "status": "PASS",
+   "pass": true,
+   "detail": "島寬0.9m、分隔帶寬1.5m，每側侵入0.00m；加寬備選需車道重分配待專案審查確認，現況/改善分開保留"
+  },
+  {
+   "check": "不阻擋必要出入口",
+   "status": "NOT_TESTED",
+   "pass": false,
+   "detail": "待圖資：測試區無建築出入口資料，未驗證（不得宣稱通過實質檢查）"
+  },
+  {
+   "check": "行人通行網四角連通（含庇護島二段穿越）",
+   "status": "PASS",
+   "pass": true,
+   "detail": "14/14 節點可達"
+  }
+ ],
+ "summary": {
+  "total": 39,
+  "by_type": {
+   "curb_extension": 4,
+   "refuge_island": 2,
+   "bollard": 16,
+   "curb_ramp": 8,
+   "pedestrian_signal": 4,
+   "pedestrian_guardrail": 4,
+   "raised_crosswalk": 1
+  },
+  "real": 0,
+  "improvement": 39
+ }
+}

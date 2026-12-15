@@ -1,0 +1,442 @@
+{
+ "meta": {
+  "title": "行人通行網",
+  "date": "2026-12-15",
+  "scenario": "improvement（示範，待專案審查確認）",
+  "note": "與車道圖交會關係供 NPC 行人優先/減速/停止/防撞判斷介面；NPC 行為後續實作"
+ },
+ "nodes": [
+  {
+   "id": "PED-NE",
+   "type": "sidewalk_corner",
+   "pos_m": [
+    5.0,
+    8.5
+   ],
+   "pos_wgs84": {
+    "lon": 121.000049,
+    "lat": 23.5000769
+   }
+  },
+  {
+   "id": "PED-NW",
+   "type": "sidewalk_corner",
+   "pos_m": [
+    -5.0,
+    8.5
+   ],
+   "pos_wgs84": {
+    "lon": 120.999951,
+    "lat": 23.5000769
+   }
+  },
+  {
+   "id": "PED-SE",
+   "type": "sidewalk_corner",
+   "pos_m": [
+    5.0,
+    -8.5
+   ],
+   "pos_wgs84": {
+    "lon": 121.000049,
+    "lat": 23.4999231
+   }
+  },
+  {
+   "id": "PED-SW",
+   "type": "sidewalk_corner",
+   "pos_m": [
+    -5.0,
+    -8.5
+   ],
+   "pos_wgs84": {
+    "lon": 120.999951,
+    "lat": 23.4999231
+   }
+  },
+  {
+   "id": "PED-REF-E",
+   "type": "refuge_island",
+   "pos_m": [
+    10.0,
+    0.0
+   ],
+   "pos_wgs84": {
+    "lon": 121.000098,
+    "lat": 23.5
+   }
+  },
+  {
+   "id": "PED-REF-W",
+   "type": "refuge_island",
+   "pos_m": [
+    -10.0,
+    0.0
+   ],
+   "pos_wgs84": {
+    "lon": 120.999902,
+    "lat": 23.5
+   }
+  },
+  {
+   "id": "PED-CWN-E",
+   "type": "crosswalk_end",
+   "pos_m": [
+    3.1,
+    12.0
+   ],
+   "pos_wgs84": {
+    "lon": 121.0000304,
+    "lat": 23.5001086
+   }
+  },
+  {
+   "id": "PED-CWN-W",
+   "type": "crosswalk_end",
+   "pos_m": [
+    -3.1,
+    12.0
+   ],
+   "pos_wgs84": {
+    "lon": 120.9999696,
+    "lat": 23.5001086
+   }
+  },
+  {
+   "id": "PED-CWS-E",
+   "type": "crosswalk_end",
+   "pos_m": [
+    3.1,
+    -12.0
+   ],
+   "pos_wgs84": {
+    "lon": 121.0000304,
+    "lat": 23.4998914
+   }
+  },
+  {
+   "id": "PED-CWS-W",
+   "type": "crosswalk_end",
+   "pos_m": [
+    -3.1,
+    -12.0
+   ],
+   "pos_wgs84": {
+    "lon": 120.9999696,
+    "lat": 23.4998914
+   }
+  },
+  {
+   "id": "PED-CWE-N",
+   "type": "crosswalk_end",
+   "pos_m": [
+    10.0,
+    8.5
+   ],
+   "pos_wgs84": {
+    "lon": 121.000098,
+    "lat": 23.5000769
+   }
+  },
+  {
+   "id": "PED-CWE-S",
+   "type": "crosswalk_end",
+   "pos_m": [
+    10.0,
+    -8.5
+   ],
+   "pos_wgs84": {
+    "lon": 121.000098,
+    "lat": 23.4999231
+   }
+  },
+  {
+   "id": "PED-CWW-N",
+   "type": "crosswalk_end",
+   "pos_m": [
+    -10.0,
+    8.5
+   ],
+   "pos_wgs84": {
+    "lon": 120.999902,
+    "lat": 23.5000769
+   }
+  },
+  {
+   "id": "PED-CWW-S",
+   "type": "crosswalk_end",
+   "pos_m": [
+    -10.0,
+    -8.5
+   ],
+   "pos_wgs84": {
+    "lon": 120.999902,
+    "lat": 23.4999231
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "PED-E01",
+   "from": "PED-CWN-W",
+   "to": "PED-CWN-E",
+   "type": "crosswalk",
+   "length_m": 6.2,
+   "width_m": 1.8,
+   "accessible": true,
+   "scenario": "improvement",
+   "crossing_id": "CW-N"
+  },
+  {
+   "id": "PED-E02",
+   "from": "PED-CWS-W",
+   "to": "PED-CWS-E",
+   "type": "crosswalk_raised",
+   "length_m": 6.2,
+   "width_m": 1.8,
+   "accessible": true,
+   "scenario": "improvement",
+   "crossing_id": "CW-S"
+  },
+  {
+   "id": "PED-E03",
+   "from": "PED-CWE-N",
+   "to": "PED-REF-E",
+   "type": "crosswalk",
+   "length_m": 8.5,
+   "width_m": 1.8,
+   "accessible": true,
+   "scenario": "improvement",
+   "crossing_id": "CW-E",
+   "stage": 1
+  },
+  {
+   "id": "PED-E04",
+   "from": "PED-REF-E",
+   "to": "PED-CWE-S",
+   "type": "crosswalk",
+   "length_m": 8.5,
+   "width_m": 1.8,
+   "accessible": true,
+   "scenario": "improvement",
+   "crossing_id": "CW-E",
+   "stage": 2
+  },
+  {
+   "id": "PED-E05",
+   "from": "PED-CWW-N",
+   "to": "PED-REF-W",
+   "type": "crosswalk",
+   "length_m": 8.5,
+   "width_m": 1.8,
+   "accessible": true,
+   "scenario": "improvement",
+   "crossing_id": "CW-W",
+   "stage": 1
+  },
+  {
+   "id": "PED-E06",
+   "from": "PED-REF-W",
+   "to": "PED-CWW-S",
+   "type": "crosswalk",
+   "length_m": 8.5,
+   "width_m": 1.8,
+   "accessible": true,
+   "scenario": "improvement",
+   "crossing_id": "CW-W",
+   "stage": 2
+  },
+  {
+   "id": "PED-E07",
+   "from": "PED-NE",
+   "to": "PED-CWN-E",
+   "type": "sidewalk",
+   "length_m": 3.98,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  },
+  {
+   "id": "PED-E08",
+   "from": "PED-NW",
+   "to": "PED-CWN-W",
+   "type": "sidewalk",
+   "length_m": 3.98,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  },
+  {
+   "id": "PED-E09",
+   "from": "PED-SE",
+   "to": "PED-CWS-E",
+   "type": "sidewalk",
+   "length_m": 3.98,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  },
+  {
+   "id": "PED-E10",
+   "from": "PED-SW",
+   "to": "PED-CWS-W",
+   "type": "sidewalk",
+   "length_m": 3.98,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  },
+  {
+   "id": "PED-E11",
+   "from": "PED-NE",
+   "to": "PED-CWE-N",
+   "type": "sidewalk",
+   "length_m": 5.0,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  },
+  {
+   "id": "PED-E12",
+   "from": "PED-SE",
+   "to": "PED-CWE-S",
+   "type": "sidewalk",
+   "length_m": 5.0,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  },
+  {
+   "id": "PED-E13",
+   "from": "PED-NW",
+   "to": "PED-CWW-N",
+   "type": "sidewalk",
+   "length_m": 5.0,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  },
+  {
+   "id": "PED-E14",
+   "from": "PED-SW",
+   "to": "PED-CWW-S",
+   "type": "sidewalk",
+   "length_m": 5.0,
+   "width_m": 2.0,
+   "accessible": true,
+   "scenario": "improvement"
+  }
+ ],
+ "vehicle_conflicts": [
+  {
+   "crossing_id": "CW-N",
+   "pedestrian_edge": "PED-E01",
+   "vehicle_road_osm_id": 101,
+   "vehicle_road_name": "示範南北路",
+   "lanes_crossed": 2,
+   "vehicle_direction": "雙向",
+   "control": "行人號誌",
+   "npc_interface": {
+    "pedestrian_priority": true,
+    "vehicle_action_on_pedestrian": "stop",
+    "approach_speed_reduction": "穿越道前減速（參數待 標線/停止線對齊）",
+    "stop_line_ref": null,
+    "signal_phase_ref": null,
+    "note": "停止線/號誌時制介面預留，標線/法規模組補齊；NPC 行為後續階段實作"
+   }
+  },
+  {
+   "crossing_id": "CW-S",
+   "pedestrian_edge": "PED-E02",
+   "vehicle_road_osm_id": 101,
+   "vehicle_road_name": "示範南北路",
+   "lanes_crossed": 2,
+   "vehicle_direction": "雙向（抬升式穿越道強制減速）",
+   "control": "行人號誌",
+   "npc_interface": {
+    "pedestrian_priority": true,
+    "vehicle_action_on_pedestrian": "stop",
+    "approach_speed_reduction": "穿越道前減速（參數待 標線/停止線對齊）",
+    "stop_line_ref": null,
+    "signal_phase_ref": null,
+    "note": "停止線/號誌時制介面預留，標線/法規模組補齊；NPC 行為後續階段實作"
+   }
+  },
+  {
+   "crossing_id": "CW-E",
+   "pedestrian_edge": "PED-E03",
+   "vehicle_road_osm_id": 100,
+   "vehicle_road_name": "示範東西路",
+   "lanes_crossed": 4,
+   "vehicle_direction": "主路方向",
+   "control": "行人號誌",
+   "npc_interface": {
+    "pedestrian_priority": true,
+    "vehicle_action_on_pedestrian": "stop",
+    "approach_speed_reduction": "穿越道前減速（參數待 標線/停止線對齊）",
+    "stop_line_ref": null,
+    "signal_phase_ref": null,
+    "note": "停止線/號誌時制介面預留，標線/法規模組補齊；NPC 行為後續階段實作"
+   }
+  },
+  {
+   "crossing_id": "CW-E",
+   "pedestrian_edge": "PED-E04",
+   "vehicle_road_osm_id": 100,
+   "vehicle_road_name": "示範東西路",
+   "lanes_crossed": 4,
+   "vehicle_direction": "主路方向",
+   "control": "行人號誌",
+   "npc_interface": {
+    "pedestrian_priority": true,
+    "vehicle_action_on_pedestrian": "stop",
+    "approach_speed_reduction": "穿越道前減速（參數待 標線/停止線對齊）",
+    "stop_line_ref": null,
+    "signal_phase_ref": null,
+    "note": "停止線/號誌時制介面預留，標線/法規模組補齊；NPC 行為後續階段實作"
+   }
+  },
+  {
+   "crossing_id": "CW-W",
+   "pedestrian_edge": "PED-E05",
+   "vehicle_road_osm_id": 100,
+   "vehicle_road_name": "示範東西路",
+   "lanes_crossed": 4,
+   "vehicle_direction": "主路方向",
+   "control": "行人號誌",
+   "npc_interface": {
+    "pedestrian_priority": true,
+    "vehicle_action_on_pedestrian": "stop",
+    "approach_speed_reduction": "穿越道前減速（參數待 標線/停止線對齊）",
+    "stop_line_ref": null,
+    "signal_phase_ref": null,
+    "note": "停止線/號誌時制介面預留，標線/法規模組補齊；NPC 行為後續階段實作"
+   }
+  },
+  {
+   "crossing_id": "CW-W",
+   "pedestrian_edge": "PED-E06",
+   "vehicle_road_osm_id": 100,
+   "vehicle_road_name": "示範東西路",
+   "lanes_crossed": 4,
+   "vehicle_direction": "主路方向",
+   "control": "行人號誌",
+   "npc_interface": {
+    "pedestrian_priority": true,
+    "vehicle_action_on_pedestrian": "stop",
+    "approach_speed_reduction": "穿越道前減速（參數待 標線/停止線對齊）",
+    "stop_line_ref": null,
+    "signal_phase_ref": null,
+    "note": "停止線/號誌時制介面預留，標線/法規模組補齊；NPC 行為後續階段實作"
+   }
+  }
+ ],
+ "validation": [
+  {
+   "check": "行人通行網四角連通（含庇護島二段穿越）",
+   "status": "PASS",
+   "pass": true,
+   "detail": "14/14 節點可達"
+  }
+ ]
+}
