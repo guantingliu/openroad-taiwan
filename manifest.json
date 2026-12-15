@@ -127,6 +127,11 @@
    "sha256": "f6087d5537748705a5d7066bc2c400ae068c444156b302604ac561145a0aaec2"
   },
   {
+   "path": "examples/components/manifest.json",
+   "bytes": 3325,
+   "sha256": "e7dd0a3aad0a11925755761ece9bf3d98c1ba0dec15c41bfb30241600dd5036a"
+  },
+  {
    "path": "examples/components/markings.geojson",
    "bytes": 137968,
    "sha256": "12763a6d838428e42d364fa3544ac98aaf57f9c95786ab2da55425aac36a334b"
@@ -233,8 +238,8 @@
   },
   {
    "path": "scripts/package.py",
-   "bytes": 3127,
-   "sha256": "78809d0b5f35c5a63e275cc8a3c19eaa29c8e166c3ca103fd291a10ad73ee413"
+   "bytes": 3136,
+   "sha256": "c5b6956d197f749339e6543e406c5fee99680417a19ba74b78b3d8ef3605632e"
   },
   {
    "path": "src/build_components.py",
@@ -302,5 +307,5 @@
    "sha256": "5c71d6f10a8a5dbd66fa70d8faf805cdb5ce08641f87aba008a28489b0c4c6a0"
   }
  ],
- "file_count_excluding_manifest_and_sums": 59
+ "file_count_excluding_manifest_and_sums": 60
 }

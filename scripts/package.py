@@ -15,7 +15,7 @@ PATTERNS = {
 def collect():
     return sorted(p for p in ROOT.rglob("*") if p.is_file()
                   and "__pycache__" not in str(p) and ".pytest_cache" not in str(p)
-                  and p.name not in ("manifest.json", "SHA256SUMS.txt"))
+                  and p not in (ROOT / "manifest.json", ROOT / "SHA256SUMS.txt"))
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="打包發布 ZIP")
