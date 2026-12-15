@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt "shapely>=2.0" mapbox-earcut numpy pytest
+      - name: Verify required dependencies (fail, never skip)
+        run: python -c "import shapely, mapbox_earcut, numpy; print('deps ok', shapely.__version__, numpy.__version__)"
+      - name: Run tests
+        run: python -m pytest tests/ -q -p no:cacheprovider
+      - name: Synthetic demo pipeline
+        run: python src/demo_pipeline.py --out-dir demo-output
